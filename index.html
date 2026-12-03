@@ -186,13 +186,23 @@ section{position:relative}
 /* photography */
 .photo{padding:20vh 0 14vh;overflow:hidden}
 .photo .sh{padding-top:0}
-.strip{display:flex;gap:2vw;padding:0 4vw;width:max-content;align-items:center;will-change:transform}
+.strip{display:flex;gap:2vw;padding:0 4vw;align-items:center;overflow-x:auto;scrollbar-width:thin}
+.strip.pin{width:max-content;overflow:visible;will-change:transform}
 .ph{flex:none;position:relative;overflow:hidden;background:#cfcfca}
 .ph img{height:100%;width:auto;object-fit:cover;filter:grayscale(1);transition:filter 1s,transform 1.2s var(--ease)}
 .ph:hover img{filter:none;transform:scale(1.04)}
 .ph figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:0;transform:translateY(8px);transition:.5s var(--ease);text-shadow:0 1px 8px #000a}
 .ph:hover figcaption{opacity:1;transform:none}
 .ph.s{height:38vh}.ph.m{height:52vh}.ph.l{height:64vh}
+@media(hover:none){.ph img{filter:none}.ph figcaption{opacity:1;transform:none}}
+/* desktop: whole section fits one screen while pinned, photos share the space left */
+@media(min-width:901px){
+ .photo{height:100vh;padding:9vh 0 5vh;display:flex;flex-direction:column}
+ .photo .sh{padding:0 4vw 4vh}.photo .sh h2{font-size:clamp(44px,min(6.4vw,10vh),120px)}
+ .photo .strip{flex:1;min-height:0}
+ .ph.l{height:100%}.ph.m{height:82%}.ph.s{height:62%}
+ .photo .cta{padding-top:4vh}
+}
 .photo .cta{display:flex;justify-content:space-between;align-items:center;padding:8vh 4vw 0;gap:20px;flex-wrap:wrap}
 .photo .cta .dsp{font-size:clamp(28px,3vw,48px)}
 
@@ -394,7 +404,9 @@ const wr=(s,h='#contact')=>`<a class="wroll" href="${h}">${s.split(' ').map((w,i
 $('srows').innerHTML=SVC.map(([h,n,p,m])=>`<div class="srow rv"><h3 class="dsp">${esc(h)}<small>${n}</small></h3><p>${p}</p>${wr(m,n==='05'?'#photography':'#contact')}</div>`).join('');
 $('stats').innerHTML=STATS.map(([n,l])=>`<div><b class="count" data-to="${n}">${n}</b><span>${l}</span></div>`).join('');
 $('tline').innerHTML=TL.map(([y,a,b])=>`<div class="rv"><b>${y}</b>${esc(a)}<br><span>${b}</span></div>`).join('');
-$('strip').innerHTML=PHOTOS.map(([f,s,a,me])=>`<figure class="ph ${s}"><img src="img/${me?'':'photo/'}${f}.webp" alt="${a}${me?'':', photo by Joel Agith'}" loading="lazy"><figcaption>${a}</figcaption></figure>`).join('');
+// real sizes, so the strip knows its full width before the images load
+const DIM={'joel-silhouette':[2600,1242],p01:[1000,581],p02:[734,917],p06:[1200,799],p07:[787,1400],p08:[1200,800],p10:[1200,800],p11:[1200,800],p13:[788,1400],p14:[786,1400],p16:[1200,675],p19:[987,555],p20:[1200,800],p22:[1200,800],p27:[905,603],p28:[1024,683],p30:[1200,800]};
+$('strip').innerHTML=PHOTOS.map(([f,s,a,me])=>`<figure class="ph ${s}"><img src="img/${me?'':'photo/'}${f}.webp" width="${DIM[f][0]}" height="${DIM[f][1]}" alt="${a}${me?'':', photo by Joel Agith'}" loading="lazy"><figcaption>${a}</figcaption></figure>`).join('');
 
 // ASCII portrait: drawn from the real photo, so the face is untouched
 (()=>{const cv=$('ascii'),x=cv.getContext('2d'),im=new Image(),R=" .,:;i1tfLCG08@",RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -479,7 +491,7 @@ gsap.utils.toArray('.feat').forEach(f=>{const card=f.querySelector('.card');
 gsap.to('#stepbar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}});
 document.querySelectorAll('.count').forEach(e=>{const m=e.dataset.to.match(/(\d+)(.*)/),o={v:0};e.textContent='0'+m[2];gsap.to(o,{v:+m[1],duration:1.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%'},onUpdate:()=>e.textContent=Math.round(o.v)+m[2]})});
 // photography: pinned sideways scroll on desktop
-if(desk){const s=$('strip');gsap.to(s,{x:()=>-(s.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#photography',start:'top top',end:()=>'+='+(s.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}})}
+if(desk){const s=$('strip');s.classList.add('pin');gsap.to(s,{x:()=>-(s.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#photography',start:'top top',end:()=>'+='+(s.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}})}
 gsap.fromTo('#cbg',{scale:1.15,yPercent:-6},{scale:1,yPercent:4,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom top',scrub:true}});
 if(hover)document.querySelectorAll('.roll').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.5})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}))});
 addEventListener('load',()=>{river();ScrollTrigger.refresh()});
