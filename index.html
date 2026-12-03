@@ -172,7 +172,9 @@ section{position:relative}
 .about .g{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start}
 .portrait{position:relative;overflow:hidden;aspect-ratio:4/5.4;background:var(--paper2)}
 .portrait img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:50% 25%;will-change:transform}
-.inkp img{height:100%;object-position:50% 18%}
+/* portrait box takes the image's own shape: same framing at every size, head level with the text */
+.inkp{aspect-ratio:740/1149;width:min(100%,calc(80vh*.644));margin:0 auto}
+.inkp img{height:100%;object-fit:contain;object-position:50% 0}
 .about h2{font-size:clamp(44px,4.6vw,84px);margin:18px 0 34px}
 .about .txt p{color:#3b3b37;margin-bottom:16px;max-width:620px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:40px}
@@ -234,7 +236,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 @media(max-width:900px){
  nav.top ul li:not(:last-child){display:none}
- .tags{top:calc(12vh + 31vw);right:auto;left:50%;transform:translateX(-50%);gap:12px}.tag{padding:14px 7px 18px;font-size:9.5px;letter-spacing:.18em}.rope{display:none} .mono{top:12vh;left:0;right:0;text-align:center;font-size:30vw} .hcopy{left:6vw;right:6vw;bottom:6vh;padding:0}.hcopy h1{font-size:34px}.hcopy p{font-size:16px;margin:14px 0 22px} .brand .wm{font-size:15px}nav.top{padding:16px 5vw} .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:0}.step .dot{width:56px;height:56px;font-size:18px;grid-row:span 2}.step h4{margin:4px 0 2px} .about{padding:12vh 6vw}.portrait{aspect-ratio:4/5}.about h2{font-size:31px;margin:14px 0 22px} .sh h2{font-size:52px}.contact h2{font-size:54px}.photo .cta .dsp{font-size:24px} .card{padding:14px 14px 0}.card .foot{margin:0 -14px;padding:0 14px}.card h3{font-size:30px}
+ .tags{top:calc(12vh + 31vw);right:auto;left:50%;transform:translateX(-50%);gap:12px}.tag{padding:14px 7px 18px;font-size:9.5px;letter-spacing:.18em}.rope{display:none} .mono{top:12vh;left:0;right:0;text-align:center;font-size:30vw} .hcopy{left:6vw;right:6vw;bottom:6vh;padding:0}.hcopy h1{font-size:34px}.hcopy p{font-size:16px;margin:14px 0 22px} .brand .wm{font-size:15px}nav.top{padding:16px 5vw} .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:0}.step .dot{width:56px;height:56px;font-size:18px;grid-row:span 2}.step h4{margin:4px 0 2px} .about{padding:12vh 6vw}.portrait{aspect-ratio:4/5}.inkp{aspect-ratio:740/1149;width:min(100%,calc(66vh*.644));margin:0 auto}.about h2{font-size:31px;margin:14px 0 22px} .sh h2{font-size:52px}.contact h2{font-size:54px}.photo .cta .dsp{font-size:24px} .card{padding:14px 14px 0}.card .foot{margin:0 -14px;padding:0 14px}.card h3{font-size:30px}
  .sh{grid-template-columns:1fr;gap:20px;padding-top:14vh}.sh p{justify-self:start}
  .card,.feat:nth-child(even) .card{grid-column:1/-1}.feat{margin-bottom:12vh}
  .more{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:28px}.steps:before,.steps .bar{display:none}
@@ -309,8 +311,8 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <section class="about" id="about">
   <div class="g">
     <figure class="portrait inkp" id="inkp">
-      <img class="wash" src="img/joel-ink-wash.webp" width="1000" height="1351" alt="Portrait of Joel Agith in ink wash" decoding="async">
-      <img class="lines" src="img/joel-ink-lines.webp" width="1000" height="1351" alt="" decoding="async">
+      <img class="wash" src="img/joel-ink-wash.webp" width="740" height="1149" alt="Portrait of Joel Agith in ink wash" decoding="async">
+      <img class="lines" src="img/joel-ink-lines.webp" width="740" height="1149" alt="" decoding="async">
     </figure>
     <div class="txt">
       <span class="kick">Joel Agith · Kochi</span>
