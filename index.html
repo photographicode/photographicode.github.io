@@ -225,7 +225,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 @media(max-width:900px){
  nav.top ul li:not(:last-child){display:none}
- .tags{top:11vh;right:4vw;gap:10px}.tag{padding:14px 7px 18px;font-size:9.5px;letter-spacing:.18em}.rope{display:none} .mono{top:15vh;left:6vw;right:auto;text-align:left;font-size:26vw} .hcopy{left:6vw;right:6vw;bottom:6vh;padding:0}.hcopy h1{font-size:34px}.hcopy p{font-size:16px;margin:14px 0 22px} .brand .wm{font-size:15px}nav.top{padding:16px 5vw} .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:0}.step .dot{width:56px;height:56px;font-size:18px;grid-row:span 2}.step h4{margin:4px 0 2px} .about{padding:12vh 6vw}.portrait{aspect-ratio:4/5}.about h2{font-size:31px;margin:14px 0 22px} .sh h2{font-size:52px}.contact h2{font-size:54px}.photo .cta .dsp{font-size:24px} .card{padding:14px 14px 0}.card .foot{margin:0 -14px;padding:0 14px}.card h3{font-size:30px}
+ .tags{top:calc(12vh + 31vw);right:auto;left:50%;transform:translateX(-50%);gap:12px}.tag{padding:14px 7px 18px;font-size:9.5px;letter-spacing:.18em}.rope{display:none} .mono{top:12vh;left:0;right:0;text-align:center;font-size:30vw} .hcopy{left:6vw;right:6vw;bottom:6vh;padding:0}.hcopy h1{font-size:34px}.hcopy p{font-size:16px;margin:14px 0 22px} .brand .wm{font-size:15px}nav.top{padding:16px 5vw} .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:0}.step .dot{width:56px;height:56px;font-size:18px;grid-row:span 2}.step h4{margin:4px 0 2px} .about{padding:12vh 6vw}.portrait{aspect-ratio:4/5}.about h2{font-size:31px;margin:14px 0 22px} .sh h2{font-size:52px}.contact h2{font-size:54px}.photo .cta .dsp{font-size:24px} .card{padding:14px 14px 0}.card .foot{margin:0 -14px;padding:0 14px}.card h3{font-size:30px}
  .sh{grid-template-columns:1fr;gap:20px;padding-top:14vh}.sh p{justify-self:start}
  .card,.feat:nth-child(even) .card{grid-column:1/-1}.feat{margin-bottom:12vh}
  .more{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:28px}.steps:before,.steps .bar{display:none}
@@ -235,6 +235,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
  footer .cols{grid-template-columns:1fr 1fr}
  .frond{width:70vw!important}
 }
+@media(max-width:900px) and (max-height:780px){.mono{top:11vh;font-size:26vw}.tags{top:calc(11vh + 26vw);transform:translateX(-50%) scale(.78);transform-origin:50% 0}}
 @media(hover:none){.cur{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
