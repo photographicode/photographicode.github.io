@@ -60,6 +60,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 nav.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px 4vw;transition:transform .5s var(--ease),background .4s,padding .4s}
 nav.top.solid{background:#e9e8e4e6;backdrop-filter:blur(10px);padding:14px 4vw}
 nav.top.hide{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:12px}.brand .wm{font-family:'Bricolage Grotesque';font-weight:500;font-size:17px;letter-spacing:-.02em}
 .seal{width:40px;height:40px;background:var(--seal);color:#f5efe6;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;letter-spacing:-.04em;font-size:16px;border-radius:5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px #0002,0 6px 14px -8px #b3261e}
 nav.top ul{display:flex;gap:30px;list-style:none;align-items:center;font-size:14px;font-weight:500}
 nav.top ul a.n{position:relative}nav.top ul a.n:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .4s var(--ease)}
@@ -72,8 +73,9 @@ nav .roll .t{padding:11px 16px}nav .roll .t span+span{left:16px}
 .hero:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#efefec 0,#efefecee 18%,#efefec66 38%,#efefec00 55%,#efefec00 75%,#efefecaa 100%)}
 .fog{position:absolute;left:-20%;right:-20%;height:28%;z-index:2;background:radial-gradient(ellipse at center,#f4f4f1 0,#f4f4f100 65%);opacity:.75;animation:fog 26s ease-in-out infinite alternate;pointer-events:none}
 @keyframes fog{to{transform:translateX(12%)}}
-.mono{position:absolute;left:0;right:0;top:11vh;display:flex;justify-content:center;z-index:3;will-change:transform}
-.mono svg{width:clamp(180px,22vw,340px);height:auto;overflow:visible}
+.mono{position:absolute;left:0;right:0;top:13vh;text-align:center;font-size:clamp(120px,24vw,400px);letter-spacing:-.02em;line-height:.8;z-index:3;will-change:transform}
+.mono span{display:inline-block}
+.mono span:nth-child(2){color:var(--seal)}
 .hcopy{position:absolute;left:4vw;bottom:8vh;z-index:6;max-width:560px;padding:26px 28px 28px 0}
 .hcopy:before{content:'';position:absolute;inset:-40px -60px -40px -8vw;background:radial-gradient(ellipse at 30% 55%,#efefecf2 0,#efefecd9 45%,#efefec00 72%);z-index:-1}
 .hcopy h1{font-size:clamp(36px,4.2vw,62px);margin:14px 0 0}
@@ -223,7 +225,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 @media(max-width:900px){
  nav.top ul li:not(:last-child){display:none}
- .tags{top:9vh;right:auto;left:50%;transform:translateX(-50%)}.tag{padding:16px 8px 20px;font-size:10px}.rope,.mono{display:none}
+ .tags{top:11vh;right:4vw;gap:10px}.tag{padding:14px 7px 18px;font-size:9.5px;letter-spacing:.18em}.rope{display:none} .mono{top:15vh;left:6vw;right:auto;text-align:left;font-size:26vw} .hcopy{left:6vw;right:6vw;bottom:6vh;padding:0}.hcopy h1{font-size:34px}.hcopy p{font-size:16px;margin:14px 0 22px} .brand .wm{font-size:15px}nav.top{padding:16px 5vw} .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;padding:0}.step .dot{width:56px;height:56px;font-size:18px;grid-row:span 2}.step h4{margin:4px 0 2px} .about{padding:12vh 6vw}.portrait{aspect-ratio:4/5}.about h2{font-size:31px;margin:14px 0 22px} .sh h2{font-size:52px}.contact h2{font-size:54px}.photo .cta .dsp{font-size:24px} .card{padding:14px 14px 0}.card .foot{margin:0 -14px;padding:0 14px}.card h3{font-size:30px}
  .sh{grid-template-columns:1fr;gap:20px;padding-top:14vh}.sh p{justify-self:start}
  .card,.feat:nth-child(even) .card{grid-column:1/-1}.feat{margin-bottom:12vh}
  .more{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:28px}.steps:before,.steps .bar{display:none}
@@ -242,7 +244,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <div class="cur" id="cur" aria-hidden="true"></div>
 
 <nav class="top" id="nav">
-  <a class="seal" href="#top" aria-label="Joel Agith, home"><svg viewBox="0 0 200 190" width="28" height="27" fill="none" stroke="#f5efe6" stroke-width="10" stroke-linecap="round"><path d="M8 170 Q100 165 192 170"/><path d="M60 178 Q100 176 140 178" stroke-width="2"/><path d="M104 170 C102 132 96 96 110 62"/><path d="M110 62 C90 50 70 52 52 72"/><path d="M110 62 C92 44 74 36 54 40"/><path d="M110 62 C112 40 104 28 90 18"/><path d="M110 62 C128 42 148 38 166 46"/><path d="M110 62 C134 58 152 70 162 90"/><path d="M110 62 C120 72 126 86 122 104"/></svg></a>
+  <a class="brand" href="#top" aria-label="Joel Agith, photographicode, home"><span class="seal"><svg viewBox="0 0 200 190" width="28" height="27" fill="none" stroke="#f5efe6" stroke-width="10" stroke-linecap="round"><path d="M8 170 Q100 165 192 170"/><path d="M60 178 Q100 176 140 178" stroke-width="2"/><path d="M104 170 C102 132 96 96 110 62"/><path d="M110 62 C90 50 70 52 52 72"/><path d="M110 62 C92 44 74 36 54 40"/><path d="M110 62 C112 40 104 28 90 18"/><path d="M110 62 C128 42 148 38 166 46"/><path d="M110 62 C134 58 152 70 162 90"/><path d="M110 62 C120 72 126 86 122 104"/></svg></span><span class="wm">photographicode</span></a>
   <ul>
     <li><a class="n" href="#work">Work</a></li>
     <li><a class="n" href="#about">Profile</a></li>
@@ -256,7 +258,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <div class="plate" id="plate" role="img" aria-label="Ink-wash painting of misty hills, coconut palms and a Kerala backwater"></div>
   <div class="fog" style="top:42%"></div><div class="fog" style="top:62%;animation-duration:34s;animation-direction:alternate-reverse"></div>
   <svg class="rope" viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><path d="M0 70 Q 280 170 560 40" fill="none" stroke="#222" stroke-width="1.4" filter="url(#brush)"/></svg>
-  <div class="mono" id="mono" aria-hidden="true"><svg viewBox="0 0 200 190" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" filter="url(#brush)"><path d="M8 170 Q100 165 192 170"/><path d="M60 178 Q100 176 140 178" stroke-width="2"/><path d="M104 170 C102 132 96 96 110 62"/><path d="M110 62 C90 50 70 52 52 72"/><path d="M110 62 C92 44 74 36 54 40"/><path d="M110 62 C112 40 104 28 90 18"/><path d="M110 62 C128 42 148 38 166 46"/><path d="M110 62 C134 58 152 70 162 90"/><path d="M110 62 C120 72 126 86 122 104"/></svg></div>
+  <div class="mono dsp" id="mono" aria-hidden="true"><span>J</span><span>.</span><span>A</span></div>
   <div class="tags">
     <a class="tag" href="#work" style="--d:2.6s;--a:2deg;margin-top:40px">AI apps</a>
     <a class="tag" href="#about" style="--d:3.05s;--a:3deg;margin-top:62px">Profile</a>
@@ -337,7 +339,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div><h5>Skills</h5><ul><li><a href="#services">AI orchestration</a></li><li><a href="#services">Full-stack web apps</a></li><li><a href="#services">AI tools &amp; automation</a></li><li><a href="#services">Operations</a></li><li><a href="#photography">Photography</a></li></ul></div>
     <div><h5>Contact</h5><ul><li hidden><a class="mail-link" href="#contact">Email</a></li><li><a href="Joel-Agith-CV.pdf">Download CV</a></li></ul></div>
   </div>
-  <div class="base"><span>© 2026 Joel Agith</span><span>Designed &amp; built by Joel with his AI team</span></div>
+  <div class="base"><span>© 2026 Joel Agith</span><span>@photographicode · designed &amp; built by Joel with his AI team</span></div>
 </footer>
 
 
@@ -394,22 +396,24 @@ $('tline').innerHTML=TL.map(([y,a,b])=>`<div class="rv"><b>${y}</b>${esc(a)}<br>
 $('strip').innerHTML=PHOTOS.map(([f,s,a,me])=>`<figure class="ph ${s}"><img src="img/${me?'':'photo/'}${f}.webp" alt="${a}${me?'':', photo by Joel Agith'}" loading="lazy"><figcaption>${a}</figcaption></figure>`).join('');
 
 // ASCII portrait: drawn from the real photo, so the face is untouched
-(()=>{const cv=$('ascii'),x=cv.getContext('2d'),im=new Image(),R=' .`:-=+*cs#%@',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(()=>{const cv=$('ascii'),x=cv.getContext('2d'),im=new Image(),R=" .,:;i1tfLCG08@",RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let G,cols,rows,cw,chH,t0=0,mx=-1e3,my=-1e3,run=false;
  function build(){const W=cv.offsetWidth,H=cv.offsetHeight,d=devicePixelRatio||1;if(!W)return;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
-  cols=W<500?72:118;cw=W/cols;chH=cw*1.9;rows=Math.ceil(H/chH);
+  cols=W<500?88:132;cw=W/cols;chH=cw*1.75;rows=Math.ceil(H/chH);
   const o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d',{willReadFrequently:true});
-  const tr=W/H,ir=im.width/im.height;let sw=im.width,sh=im.height,sx=0,sy=0;if(ir>tr){sw=sh*tr;sx=(im.width-sw)/2}else{sh=sw/tr;sy=(im.height-sh)*.25}
+  const T=im.height*.15,IH=im.height-T,tr=W/H,ir=im.width/IH;let sw=im.width,sh=IH,sx=0,sy=T;if(ir>tr){sw=sh*tr;sx=(im.width-sw)/2}else{sh=sw/tr;sy=T+(IH-sh)*.2}// skip the empty sky above the head
   ox.drawImage(im,sx,sy,sw,sh,0,0,cols,rows);const p=ox.getImageData(0,0,cols,rows).data,l=[];
   for(let i=0;i<p.length;i+=4)l.push(.299*p[i]+.587*p[i+1]+.114*p[i+2]);
-  const s=[...l].sort((a,b)=>a-b),lo=s[l.length*.01|0],hi=254;
-  G=l.map((v,i)=>{const n=Math.min(1,Math.max(0,(v-lo)/(hi-lo)));return{c:R[Math.round(Math.pow(1-n,.9)*(R.length-1))],d:(i/cols|0)/rows*900+Math.random()*700}});
-  x.font=`${cw/.6}px ui-monospace,Consolas,monospace`;x.textBaseline='top';x.fillStyle='#141414'}
+  const lo=0,hi=255;// tones are pre-graded in joel-ascii-src.webp
+  G=l.map((v,i)=>{const n=Math.min(1,Math.max(0,(v-lo)/(hi-lo)));return{c:R[Math.round((1-n)*(R.length-1))],k:Math.min(5,(1-n)*6|0),d:(i/cols|0)/rows*900+Math.random()*700}});
+  x.font=`600 ${cw/.6}px ui-monospace,Consolas,monospace`;x.textBaseline='top';x.fillStyle='#141414'}
  function draw(t){const e=t-t0;let busy=false;x.clearRect(0,0,cv.width,cv.height);
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const g=G[r*cols+c];let ch=g.c;
+  // ink strength follows tone, so glyph shape and shade both carry detail; batched by level
+  for(let k=0;k<6;k++){x.fillStyle=`rgba(20,20,20,${(.44+k*.112).toFixed(2)})`;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const g=G[r*cols+c];if(g.k!==k)continue;let ch=g.c;
    if(e<g.d){busy=true;ch=e<g.d-500?' ':R[Math.random()*R.length|0]}
    else{const dx=c*cw-mx,dy=r*chH-my;if(ch!==' '&&dx*dx+dy*dy<3600){busy=true;ch=R[Math.random()*R.length|0]}}
-   if(ch!==' ')x.fillText(ch,c*cw,r*chH)}
+   if(ch!==' ')x.fillText(ch,c*cw,r*chH)}}
   if(busy&&!RM)requestAnimationFrame(draw);else run=false}
  function go(){if(!run){run=true;requestAnimationFrame(draw)}}
  im.onload=()=>{build();if(RM){t0=-1e5;draw(0);return}
@@ -442,7 +446,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 // hero intro
 gsap.timeline({defaults:{ease:'expo.out'}})
  .from('#plate',{scale:1.18,opacity:0,duration:2.6,ease:'power2.out'},0)
- .from('#mono path',{strokeDasharray:400,strokeDashoffset:400,duration:2.2,ease:'power2.inOut',stagger:.12},.3)
+ .from('#mono span',{yPercent:60,opacity:0,filter:'blur(14px)',duration:1.8,stagger:.15},.3)
  .from('.hx',{y:40,opacity:0,duration:1.4,stagger:.1},.8)
  .from('.rope path',{strokeDasharray:800,strokeDashoffset:800,duration:1.6,ease:'power2.inOut'},.6)
  .from('.tag',{y:-220,rotation:-14,opacity:0,duration:1.8,stagger:.12,ease:'elastic.out(1,.6)'},1);
