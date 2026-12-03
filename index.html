@@ -172,8 +172,7 @@ section{position:relative}
 .about .g{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start}
 .portrait{position:relative;overflow:hidden;aspect-ratio:4/5.4;background:var(--paper2)}
 .portrait img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:50% 25%;will-change:transform}
-.portrait canvas{position:absolute;inset:0;width:100%;height:100%}
-.portrait figcaption{position:absolute;left:0;bottom:0;padding:10px 14px 10px 0;background:var(--paper2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.inkp img{height:100%;object-position:50% 18%}
 .about h2{font-size:clamp(44px,4.6vw,84px);margin:18px 0 34px}
 .about .txt p{color:#3b3b37;margin-bottom:16px;max-width:620px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:40px}
@@ -309,9 +308,9 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 <section class="about" id="about">
   <div class="g">
-    <figure class="portrait rv">
-      <canvas id="ascii" role="img" aria-label="Portrait of Joel Agith drawn in ASCII characters"></canvas>
-      <figcaption>Drawn in ASCII from a real photo · move over it</figcaption>
+    <figure class="portrait inkp" id="inkp">
+      <img class="wash" src="img/joel-ink-wash.webp" width="1000" height="1351" alt="Portrait of Joel Agith in ink wash" decoding="async">
+      <img class="lines" src="img/joel-ink-lines.webp" width="1000" height="1351" alt="" decoding="async">
     </figure>
     <div class="txt">
       <span class="kick">Joel Agith · Kochi</span>
@@ -408,34 +407,6 @@ $('tline').innerHTML=TL.map(([y,a,b])=>`<div class="rv"><b>${y}</b>${esc(a)}<br>
 const DIM={'joel-silhouette':[2600,1242],p01:[1000,581],p02:[734,917],p06:[1200,799],p07:[787,1400],p08:[1200,800],p10:[1200,800],p11:[1200,800],p13:[788,1400],p14:[786,1400],p16:[1200,675],p19:[987,555],p20:[1200,800],p22:[1200,800],p27:[905,603],p28:[1024,683],p30:[1200,800]};
 $('strip').innerHTML=PHOTOS.map(([f,s,a,me])=>`<figure class="ph ${s}"><img src="img/${me?'':'photo/'}${f}.webp" width="${DIM[f][0]}" height="${DIM[f][1]}" alt="${a}${me?'':', photo by Joel Agith'}" loading="lazy" decoding="async"><figcaption>${a}</figcaption></figure>`).join('');
 
-// ASCII portrait: drawn from the real photo, so the face is untouched
-(()=>{const cv=$('ascii'),x=cv.getContext('2d'),im=new Image(),R=" .,:;i1tfLCG08@",RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- let G,cols,rows,cw,chH,t0=0,mx=-1e3,my=-1e3,run=false;
- function build(){const W=cv.offsetWidth,H=cv.offsetHeight,d=devicePixelRatio||1;if(!W)return;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
-  cols=W<500?72:104;cw=W/cols;chH=cw*1.75;rows=Math.ceil(H/chH);
-  const o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d',{willReadFrequently:true});
-  const T=im.height*.15,IH=im.height-T,tr=W/H,ir=im.width/IH;let sw=im.width,sh=IH,sx=0,sy=T;if(ir>tr){sw=sh*tr;sx=(im.width-sw)/2}else{sh=sw/tr;sy=T+(IH-sh)*.2}// skip the empty sky above the head
-  ox.drawImage(im,sx,sy,sw,sh,0,0,cols,rows);const p=ox.getImageData(0,0,cols,rows).data,l=[];
-  for(let i=0;i<p.length;i+=4)l.push(.299*p[i]+.587*p[i+1]+.114*p[i+2]);
-  const lo=0,hi=255;// tones are pre-graded in joel-ascii-src.webp
-  G=l.map((v,i)=>{const n=Math.min(1,Math.max(0,(v-lo)/(hi-lo)));return{c:R[Math.round((1-n)*(R.length-1))],k:Math.min(5,(1-n)*6|0),d:(i/cols|0)/rows*900+Math.random()*700}});
-  x.font=`600 ${cw/.6}px ui-monospace,Consolas,monospace`;x.textBaseline='top';x.fillStyle='#141414'}
- function draw(t){const e=t-t0;let busy=false;x.clearRect(0,0,cv.width,cv.height);
-  // ink strength follows tone, so glyph shape and shade both carry detail; batched by level
-  for(let k=0;k<6;k++){x.fillStyle=`rgba(20,20,20,${(.44+k*.112).toFixed(2)})`;
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const g=G[r*cols+c];if(g.k!==k)continue;let ch=g.c;
-   if(e<g.d){busy=true;ch=e<g.d-500?' ':R[Math.random()*R.length|0]}
-   else{const dx=c*cw-mx,dy=r*chH-my;if(ch!==' '&&dx*dx+dy*dy<3600){busy=true;ch=R[Math.random()*R.length|0]}}
-   if(ch!==' ')x.fillText(ch,c*cw,r*chH)}}
-  if(busy&&!RM)requestAnimationFrame(draw);else run=false}
- function go(){if(!run){run=true;requestAnimationFrame(draw)}}
- im.onload=()=>{build();if(RM){t0=-1e5;draw(0);return}
-  new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){t0=performance.now();go();ob.disconnect()}},{threshold:.25}).observe(cv)};
- im.src='img/joel-ascii-src.webp';
- cv.parentElement.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;go()});
- cv.parentElement.addEventListener('mouseleave',()=>{mx=my=-1e3;go()});
- let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(im.complete){build();t0=-1e5;go()}},200)})})();
-
 // drifting ink leaves over the hero
 (()=>{const cv=$('leaves'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,1.5);let W,H,on=true,raf=0;const fit=()=>{W=cv.width=cv.offsetWidth*D;H=cv.height=cv.offsetHeight*D};fit();addEventListener('resize',fit);
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,lv=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*.9,r:Math.random()*6,v:.0006+Math.random()*.0009,w:Math.random()*6}));
@@ -490,6 +461,15 @@ gsap.utils.toArray('.feat').forEach(f=>{const card=f.querySelector('.card');
   .from(card.querySelectorAll('.meta,h3,p,.chips span'),{y:24,opacity:0,duration:.9,stagger:.05,ease:'power3.out'},.5);
  gsap.fromTo(f.querySelector('.num'),{y:100},{y:-100,ease:'none',scrollTrigger:{trigger:f,scrub:true}});
  const im=card.querySelector('.im img');if(im)gsap.fromTo(im,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:f,scrub:true}})});
+// ink portrait: wash spreads from the face like a drop on paper, then the brush lines draw down
+gsap.timeline({scrollTrigger:{trigger:'#inkp',start:'top 75%'}})
+ .fromTo('#inkp .wash',{clipPath:'circle(0% at 50% 30%)',opacity:.2},{clipPath:'circle(110% at 50% 30%)',opacity:1,duration:2.4,ease:'power2.out',clearProps:'clipPath'})
+ .fromTo('#inkp .lines',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:2,ease:'power2.inOut',clearProps:'clipPath'},.5);
+gsap.fromTo('#inkp .wash',{yPercent:-2},{yPercent:2,ease:'none',scrollTrigger:{trigger:'#inkp',scrub:true}});
+gsap.fromTo('#inkp .lines',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'#inkp',scrub:true}});
+if(hover){const ip=$('inkp'),lx=gsap.quickTo('#inkp .lines','x',{duration:.8}),wx=gsap.quickTo('#inkp .wash','x',{duration:1.2});
+ ip.addEventListener('mousemove',e=>{const b=ip.getBoundingClientRect(),d=(e.clientX-b.left)/b.width-.5;lx(d*14);wx(-d*6)});
+ ip.addEventListener('mouseleave',()=>{lx(0);wx(0)})}
 gsap.to('#stepbar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}});
 document.querySelectorAll('.count').forEach(e=>{const m=e.dataset.to.match(/(\d+)(.*)/),o={v:0};e.textContent='0'+m[2];gsap.to(o,{v:+m[1],duration:1.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%'},onUpdate:()=>e.textContent=Math.round(o.v)+m[2]})});
 // photography: pinned sideways scroll on desktop
