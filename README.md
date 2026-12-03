@@ -1,8 +1,16 @@
+# Joel Agith · AI Orchestrator & Full Stack Developer
+
+**Live:** https://photographicode.github.io: my portfolio (ink-wash design, GSAP motion, ASCII portrait).
+
+The Photographicode café offer moved to **/cafes/**; the sample menus stay at `/demo/` and the directory at `/kochi/`.
+
+---
+
 # Photographicode — QR menus and free pages for Kochi cafés
 
 ![Sample QR menu](assets/demo-menu.png)
 
-**Live:** https://photographicode.github.io
+**Live:** https://photographicode.github.io/cafes/
 
 A small business I run in Kochi: cafés get a QR menu customers can order from, a free web page, and short promo reels.
 
