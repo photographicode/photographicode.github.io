@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joel Agith · Web Designer & Developer · Kochi</title>
-<meta name="description" content="Joel Agith is a web designer and developer in Kochi, Kerala. He designs and builds websites, online stores, landing pages and web apps, and keeps them running. Available for remote work.">
+<meta name="description" content="Joel Agith – web designer & developer from Kochi, Kerala. Building fast websites, online stores, landing pages, web apps and a photography portfolio.">
 <meta name="author" content="Joel Agith">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://photographicode.github.io/">
@@ -280,8 +280,20 @@ nav.top,nav.top.solid,.sh,.more,.process,.svc,.about,.contact .in,footer{padding
 @media(hover:none){.cur{display:none}}
 @media(prefers-reduced-motion:reduce){.drift{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
+<style>
+  .skip-link{
+    position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+  }
+  .skip-link:focus{
+    position:fixed;left:5px;top:5px;width:200px;height:40px;background:#fff;z-index:9999;
+  }
+  a:focus,button:focus{
+    outline:3px solid #0066ff;outline-offset:2px
+  }
+</style>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to content</a>
 <div class="ld" id="ld" aria-hidden="true"><span class="seal"><svg viewBox="0 0 200 190" width="28" height="27" fill="none" stroke="#f5efe6" stroke-width="10" stroke-linecap="round"><path d="M8 170 Q100 165 192 170"/><path d="M60 178 Q100 176 140 178" stroke-width="2"/><path d="M104 170 C102 132 96 96 110 62"/><path d="M110 62 C90 50 70 52 52 72"/><path d="M110 62 C92 44 74 36 54 40"/><path d="M110 62 C112 40 104 28 90 18"/><path d="M110 62 C128 42 148 38 166 46"/><path d="M110 62 C134 58 152 70 162 90"/><path d="M110 62 C120 72 126 86 122 104"/></svg></span><span class="wm">photographicode</span><i class="bar"><b id="ldb"></b></i><span class="n" id="ldn">0</span></div>
 <script>
 // Loader: waits for fonts, the hero painting and the first bough, never longer than 4.5 s.
@@ -331,7 +343,7 @@ nav.top,nav.top.solid,.sh,.more,.process,.svc,.about,.contact .in,footer{padding
 <div class="marq" aria-hidden="true"><div><span>Websites</span><span>Online stores</span><span>Landing pages</span><span>Web apps</span><span>Photography</span><span>Websites</span><span>Online stores</span><span>Landing pages</span><span>Web apps</span><span>Photography</span></div></div>
 
 <section class="work" id="work">
-  <img class="frond" src="img/frond.webp" alt="" style="right:-6vw;top:52vh;width:min(42vw,600px)">
+  <img class="frond" src="img/frond.webp" alt="Decorative frond illustration" style="right:-6vw;top:52vh;width:min(42vw,600px)">
   <div class="sh"><h2 class="dsp split">Work</h2><p class="rv">Live sites and apps that real people use: volunteer groups, restaurants, warehouses. I design each one, build it, test it and keep it running.</p></div>
   <div id="feats"></div>
   <div class="sh" style="padding-top:6vh"><h2 class="dsp split" style="font-size:clamp(40px,5vw,80px)">More work</h2><p class="rv">Smaller tools, each one live on GitHub Pages.</p></div>
@@ -351,8 +363,8 @@ nav.top,nav.top.solid,.sh,.more,.process,.svc,.about,.contact .in,footer{padding
 <section class="about" id="about">
   <div class="g">
     <figure class="portrait inkp" id="inkp">
-      <img class="wash" src="img/joel-ink-wash.webp" width="740" height="1149" alt="Portrait of Joel Agith in ink wash" decoding="async">
-      <img class="lines" src="img/joel-ink-lines.webp" width="740" height="1149" alt="" decoding="async">
+      <img class="wash" src="img/joel-ink-wash.webp" width="740" height="1149" alt="Portrait of Joel Agith in ink wash" loading="lazy" decoding="async">
+      <img class="lines" src="img/joel-ink-lines.webp" width="740" height="1149" alt="Ink line details portrait" loading="lazy" decoding="async">
     </figure>
     <div class="txt">
       <span class="kick">Joel Agith · Kochi</span>
