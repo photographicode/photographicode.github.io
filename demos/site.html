@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periyar Dental Care, Kakkanad (demo website)</title>
+<meta name="description" content="Demo website for a family dental clinic in Kakkanad, Kochi: services, timings, prices from, reviews and a call-back form.">
+<style>
+  :root { --ink:#13302a; --muted:#566b66; --line:#dbe5e1; --acc:#0f7a5c; --acc2:#e8f5ef; --warm:#fbf7f0; }
+  * { box-sizing:border-box } html { scroll-behavior:smooth }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff }
+  a { color:var(--acc) } .wrap { max-width:1080px; margin:0 auto; padding:0 20px }
+  .demo { background:#fff4d6; color:#6a4b00; text-align:center; font-size:14px; padding:8px 12px }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); z-index:2 }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px }
+  .brand { font-weight:800; letter-spacing:-.01em; text-decoration:none; color:var(--ink) } .brand span { color:var(--acc) }
+  nav a { margin-left:18px; text-decoration:none; color:var(--muted); font-size:15px } nav a:hover { color:var(--ink) }
+  .btn { display:inline-block; background:var(--acc); color:#fff; text-decoration:none; font-weight:650; padding:12px 20px; border-radius:10px; border:0; font:inherit; cursor:pointer }
+  .btn.ghost { background:transparent; color:var(--acc); border:1.5px solid var(--acc) }
+  .hero { background:var(--warm); padding:72px 0 64px }
+  .hero .wrap { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center }
+  h1 { font-size:clamp(34px, 5vw, 52px); line-height:1.08; letter-spacing:-.02em; margin:0 0 16px }
+  .hero p { color:var(--muted); font-size:19px; max-width:34em; margin:0 0 28px } .cta { display:flex; gap:12px; flex-wrap:wrap }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px }
+  .facts { display:grid; gap:14px } .facts div { display:flex; gap:12px; align-items:flex-start } .facts b { display:block }
+  .ico { flex:none; width:36px; height:36px; border-radius:10px; background:var(--acc2); display:grid; place-items:center }
+  section { padding:64px 0 } h2 { font-size:32px; letter-spacing:-.01em; margin:0 0 8px } .sub { color:var(--muted); margin:0 0 28px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px }
+  .svc h3 { margin:0 0 6px; font-size:19px } .svc p { margin:0 0 10px; color:var(--muted); font-size:15px } .price { font-weight:700; font-variant-numeric:tabular-nums }
+  .reviews blockquote { margin:0; font-size:16px } .reviews cite { display:block; margin-top:10px; color:var(--muted); font-style:normal; font-size:14px }
+  .band { background:var(--acc2) } table { width:100%; border-collapse:collapse } td { padding:8px 0; border-bottom:1px solid var(--line) } td:last-child { text-align:right; font-variant-numeric:tabular-nums }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start }
+  form { display:grid; gap:12px } label { font-weight:600; font-size:14px; display:grid; gap:6px }
+  input, select, textarea { font:inherit; padding:11px 12px; border:1px solid var(--line); border-radius:10px; width:100%; background:#fff }
+  :focus-visible { outline:3px solid #8fd3bd; outline-offset:2px } .hp { position:absolute; left:-9999px }
+  .note { font-size:13px; color:var(--muted); margin:0 } #done { display:none; background:#fff; border:1px solid #b9e4d2; padding:18px; border-radius:12px }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px }
+  .wa { position:fixed; right:18px; bottom:18px; background:#1f9d55; color:#fff; border-radius:999px; padding:12px 18px; text-decoration:none; font-weight:650; box-shadow:0 6px 20px rgba(0,0,0,.18) }
+  @media (max-width:820px) { .hero .wrap, .two { grid-template-columns:1fr } nav { display:none } .hero { padding:44px 0 } section { padding:48px 0 } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo website built by Photographicode. Periyar Dental Care is fictional: do not enter real personal data.</div>
+<header><div class="wrap">
+  <a class="brand" href="#top">Periyar <span>Dental Care</span></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Gentle dental care for the whole family in Kakkanad.</h1>
+      <p>Check-ups, cleaning, fillings and braces, with clear prices before we start. Same-day appointments for tooth pain.</p>
+      <div class="cta"><a class="btn" href="#book">Request a call back</a><a class="btn ghost" href="tel:+910000000000">Call the clinic</a></div>
+    </div>
+    <div class="card facts" aria-label="Clinic facts">
+      <div><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7a5c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Open Mon–Sat</b>9:30 am – 1 pm, 4 pm – 8 pm</span></div>
+      <div><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7a5c" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Kakkanad, Kochi</b>Near the Civil Station bus stop (demo address)</span></div>
+      <div><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7a5c" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Call back within 2 hours</b>Leave your details any time</span></div>
+    </div>
+  </div></div>
+
+  <section id="services"><div class="wrap">
+    <h2>Services</h2><p class="sub">Clear prices, explained before treatment.</p>
+    <div class="grid">
+      <div class="card svc"><h3>Check-up and X-ray</h3><p>Full examination with a written treatment plan.</p><span class="price">from ₹500</span></div>
+      <div class="card svc"><h3>Cleaning</h3><p>Scaling and polishing in one visit.</p><span class="price">from ₹1,200</span></div>
+      <div class="card svc"><h3>Tooth pain (same day)</h3><p>Seen the same day when you call before 6 pm.</p><span class="price">from ₹500</span></div>
+      <div class="card svc"><h3>Braces and aligners</h3><p>Free first consultation for children and adults.</p><span class="price">consultation free</span></div>
+    </div>
+  </div></section>
+
+  <section id="prices" class="band"><div class="wrap two">
+    <div><h2>Prices from</h2><p class="sub">Final price depends on your examination. Demo figures.</p></div>
+    <div class="card"><table aria-label="Price list">
+      <tr><td>Consultation</td><td>₹300</td></tr><tr><td>Filling</td><td>₹900</td></tr><tr><td>Root canal (front tooth)</td><td>₹4,500</td></tr><tr><td>Extraction</td><td>₹800</td></tr><tr><td>Teeth whitening</td><td>₹6,000</td></tr>
+    </table></div>
+  </div></section>
+
+  <section id="reviews" class="reviews"><div class="wrap">
+    <h2>What patients say</h2><p class="sub">Sample reviews for this demo, not real patients.</p>
+    <div class="grid">
+      <div class="card"><blockquote>“Booked at lunch, seen the same evening for a broken tooth. Price was told up front.”</blockquote><cite>Sample review</cite></div>
+      <div class="card"><blockquote>“My son was scared; the doctor took time and explained everything in Malayalam.”</blockquote><cite>Sample review</cite></div>
+      <div class="card"><blockquote>“Clean clinic, on time, and they called back within an hour of my request.”</blockquote><cite>Sample review</cite></div>
+    </div>
+  </div></section>
+
+  <section id="book" class="band"><div class="wrap two">
+    <div id="visit"><h2>Book a visit</h2><p class="sub">Leave your details. We call you back within 2 working hours.</p>
+      <p><b>Address</b><br>Demo address, Kakkanad, Kochi, Kerala</p><p><b>Timings</b><br>Mon–Sat 9:30–1 and 4–8. Sunday closed.</p></div>
+    <div class="card">
+      <form id="f" novalidate>
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98xxxxxxxx"></label>
+        <label>Email (optional) <input name="email" type="email" autocomplete="email"></label>
+        <label>What do you need?
+          <select name="service"><option value="">Choose…</option><option>Check-up</option><option>Tooth pain</option><option>Braces</option><option>Cleaning</option></select></label>
+        <label>Message <textarea name="message" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn">Request a call back</button>
+        <p id="err" class="note" role="alert"></p>
+      </form>
+      <div id="done" role="status"><b>Thank you.</b> We have your request and will call you back soon.</div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">Demo website by Photographicode · form → junk filter → instant owner alert → auto-reply → lead inbox.</div></footer>
+<a class="wa" href="#book" aria-label="Book on WhatsApp (demo: opens the booking form)">WhatsApp us</a>
+<script type="module" src="shim.js"></script>
+<script>
+  const t = Date.now(), f = document.getElementById('f');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)); d.t = t;
+    if (!d.name.trim() || (!d.phone.trim() && !d.email.trim())) { document.getElementById('err').textContent = 'Please add your name and a phone number or email.'; return; }
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; }
+    else document.getElementById('err').textContent = (await r.json()).error || 'Something went wrong, please call us.';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead inbox (demo)</title>
+<style>
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; color:#16302b; background:#f6f9f8 }
+  .demo { background:#fff4d6; color:#6a4b00; text-align:center; font-size:14px; padding:8px }
+  main { max-width:960px; margin:24px auto; padding:0 20px }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin:12px 0 20px } .stat { background:#fff; border:1px solid #d9e3df; border-radius:10px; padding:10px 14px }
+  .stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d9e3df; border-radius:10px; overflow:hidden }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #eef3f1; vertical-align:top } th { font-size:13px; color:#5b6f6a }
+  td.n { font-variant-numeric:tabular-nums } select, input, button { font:inherit; padding:6px 8px }
+  .hot { color:#0f7a5c; font-weight:700 } pre { white-space:pre-wrap; margin:0; font:13px/1.4 ui-monospace, monospace }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo owner inbox. Demo data only.</div>
+<main>
+  <h1>Lead inbox</h1>
+  <form id="k"><label>Owner key <input id="key" placeholder="demo key: demo" autocomplete="off" size="28"></label> <button>Open</button></form>
+  <div id="out"></div>
+</main>
+<script type="module" src="shim.js"></script>
+<script>
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const key = () => document.getElementById('key').value.trim();
+  async function load() {
+    const r = await fetch('/api/owner/leads', { headers: { 'x-owner-key': key() } });
+    const out = document.getElementById('out');
+    if (!r.ok) { out.textContent = 'Wrong owner key.'; return; }
+    const d = await r.json(), wa = p => p ? `<a href="https://wa.me/${p.replace('+','')}" rel="noopener">WhatsApp</a>` : '';
+    out.innerHTML = `<div class="stats"><div class="stat"><b>${d.stats.leads}</b>real leads</div><div class="stat"><b>${d.stats.rejected}</b>junk blocked</div>
+      ${Object.entries(d.stats.byReason).map(([k,v]) => `<div class="stat"><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+      <table><thead><tr><th>When</th><th>Score</th><th>Name</th><th>Contact</th><th>Service / message</th><th>Status</th></tr></thead><tbody>
+      ${d.leads.map(l => `<tr><td>${esc(new Date(l.at).toLocaleString())}</td><td class="n ${l.score >= 80 ? 'hot' : ''}">${l.score}</td><td>${esc(l.name)}</td>
+        <td>${esc(l.phone)} ${wa(l.phone)}<br>${esc(l.email)}</td><td><b>${esc(l.service)}</b><br>${esc(l.message)}</td>
+        <td><select data-id="${esc(l.id)}">${['new','contacted','booked','lost'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No leads yet.</td></tr>'}
+      </tbody></table><h2>Messages sent (demo outbox)</h2>${d.outbox.map(o => `<pre>${esc(o.channel)} → ${esc(o.to)}: ${esc(o.subject || '')} ${esc(o.text)}</pre><hr>`).join('') || 'None.'}`;
+  }
+  document.getElementById('k').addEventListener('submit', e => { e.preventDefault(); load(); });
+  document.addEventListener('change', async e => {
+    if (!e.target.dataset.id) return;
+    await fetch('/api/owner/status', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-owner-key': key() }, body: JSON.stringify({ id: e.target.dataset.id, status: e.target.value }) });
+  });
+</script>
+</body>
+</html>

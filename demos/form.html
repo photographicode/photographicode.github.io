@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit · Periyar Dental Care (demo)</title>
+<style>
+  :root { --ink:#16302b; --muted:#5b6f6a; --line:#d9e3df; --acc:#0f7a5c; --bg:#f6f9f8; }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg) }
+  .demo { background:#fff4d6; color:#6a4b00; text-align:center; font-size:14px; padding:8px }
+  main { max-width:520px; margin:32px auto; padding:0 20px }
+  h1 { font-size:28px; margin:0 0 4px } p.lead { color:var(--muted); margin:0 0 24px }
+  form { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; display:grid; gap:14px }
+  label { font-weight:600; font-size:14px; display:grid; gap:6px }
+  input, select, textarea { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; width:100% }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid #8fd3bd; outline-offset:1px }
+  button { font:inherit; font-weight:600; background:var(--acc); color:#fff; border:0; border-radius:8px; padding:12px; cursor:pointer }
+  .hp { position:absolute; left:-9999px } .note { font-size:13px; color:var(--muted) }
+  #done { display:none; background:#e7f6ef; border:1px solid #b9e4d2; padding:16px; border-radius:12px }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo site by Photographicode. Not a real clinic: do not enter real personal data.</div>
+<main>
+  <h1>Book a dental visit</h1>
+  <p class="lead">Leave your details and we call you back within 2 working hours.</p>
+  <form id="f" novalidate>
+    <label>Your name <input name="name" autocomplete="name" required></label>
+    <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98xxxxxxxx"></label>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Service
+      <select name="service"><option value="">Choose…</option><option>Check-up</option><option>Tooth pain</option><option>Braces</option><option>Cleaning</option></select>
+    </label>
+    <label>Message <textarea name="message" rows="3"></textarea></label>
+    <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">Give a phone number or an email so we can reach you.</p>
+    <button>Request a call back</button>
+    <p id="err" class="note" role="alert"></p>
+  </form>
+  <div id="done" role="status">Thanks! We have your request and will call you back soon.</div>
+</main>
+<script type="module" src="shim.js"></script>
+<script>
+  const t = Date.now(), f = document.getElementById('f');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)); d.t = t;
+    if (!d.name.trim() || (!d.phone.trim() && !d.email.trim())) { document.getElementById('err').textContent = 'Please add your name and a phone number or email.'; return; }
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; }
+    else document.getElementById('err').textContent = (await r.json()).error || 'Something went wrong, please call us.';
+  });
+</script>
+</body>
+</html>
