@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead-list cleaner (demo)</title>
+<style>
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; color:#13302a; background:#f6f9f8 }
+  .demo { background:#fff4d6; color:#6a4b00; text-align:center; font-size:14px; padding:8px }
+  main { max-width:1080px; margin:24px auto; padding:0 20px } h1 { margin:0 0 6px } p.sub { color:#566b66; margin:0 0 16px }
+  textarea { width:100%; min-height:180px; font:13px/1.4 ui-monospace, monospace; padding:10px; border:1px solid #dbe5e1; border-radius:10px; box-sizing:border-box }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 18px } button, label.file { font:inherit; font-weight:600; padding:10px 16px; border-radius:9px; border:1px solid #0f7a5c; cursor:pointer }
+  button.go { background:#0f7a5c; color:#fff } button.alt, label.file { background:#fff; color:#0f7a5c }
+  :focus-visible { outline:3px solid #8fd3bd; outline-offset:2px }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px } .stat { background:#fff; border:1px solid #dbe5e1; border-radius:10px; padding:8px 12px } .stat b { display:block; font-size:20px; font-variant-numeric:tabular-nums }
+  .scroll { overflow-x:auto } table { border-collapse:collapse; background:#fff; width:100%; font-size:14px } th, td { padding:6px 8px; border-bottom:1px solid #eef3f1; text-align:left; white-space:nowrap } th { color:#566b66; font-size:12px }
+  .flag { font-size:12px; background:#fff4d6; border-radius:6px; padding:1px 6px; margin-right:4px } h2 { font-size:18px; margin:22px 0 8px }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo. Runs in your browser only; nothing is uploaded.</div>
+<main>
+  <h1>Lead-list cleaner</h1>
+  <p class="sub">Paste a CSV with a header row (Name, Email, Phone, Company, City, Source in any common wording), or load the messy sample.</p>
+  <label for="csv" class="sr">CSV text</label>
+  <textarea id="csv" spellcheck="false"></textarea>
+  <div class="row">
+    <button class="alt" id="sample">Load messy sample</button>
+    <label class="file">Open CSV file <input type="file" id="file" accept=".csv,text/csv" hidden></label>
+    <button class="go" id="run">Clean it</button>
+    <button class="alt" id="dl" disabled>Download clean.csv</button>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</main>
+<script type="module">
+  import { parseCsv, toCsv, cleanRows } from './clean-core.js';
+  const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  let last = null;
+  $('sample').onclick = async () => { $('csv').value = await (await fetch('sample-messy-leads.csv')).text(); };
+  $('file').onchange = async e => { const f = e.target.files[0]; if (f) $('csv').value = await f.text(); };
+  $('run').onclick = () => {
+    try {
+      const r = last = cleanRows(parseCsv($('csv').value)), s = r.stats;
+      const table = (h, rows, flagCol) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((c, i) => `<td>${i === flagCol ? String(c).split(' ').filter(Boolean).map(f => `<span class="flag">${esc(f)}</span>`).join('') : esc(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${h.length}">None</td></tr>`}</tbody></table></div>`;
+      $('out').innerHTML = `<div class="stats">${[['input rows', s.input], ['kept', s.kept], ['duplicates merged', s.merged], ['rejected', s.rejected], ['phones fixed', s.fixedPhones], ['possible duplicates', s.possibleDuplicates]].map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div>
+        <h2>Clean list</h2>${table(r.header, r.rows, 6)}<h2>Rejected, with reasons</h2>${table(r.rejectHeader, r.rejects, -1)}`;
+      $('dl').disabled = false;
+    } catch (e) { $('out').textContent = e.message; }
+  };
+  $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCsv(last.header, last.rows)], { type: 'text/csv' })); a.download = 'clean.csv'; a.click(); };
+</script>
+</body>
+</html>
