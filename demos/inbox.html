@@ -37,7 +37,7 @@
       <table><thead><tr><th>When</th><th>Score</th><th>Name</th><th>Contact</th><th>Service / message</th><th>Status</th></tr></thead><tbody>
       ${d.leads.map(l => `<tr><td>${esc(new Date(l.at).toLocaleString())}</td><td class="n ${l.score >= 80 ? 'hot' : ''}">${l.score}</td><td>${esc(l.name)}</td>
         <td>${esc(l.phone)} ${wa(l.phone)}<br>${esc(l.email)}</td><td><b>${esc(l.service)}</b><br>${esc(l.message)}</td>
-        <td><select data-id="${esc(l.id)}">${['new','contacted','booked','lost'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No leads yet.</td></tr>'}
+        <td><select data-id="${esc(l.id)}">${['new','contacted','booked','lost'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No leads yet. Submit a test lead from the <a href="site.html">demo site</a> first, then open the inbox again.</td></tr>'}
       </tbody></table><h2>Messages sent (demo outbox)</h2>${d.outbox.map(o => `<pre>${esc(o.channel)} → ${esc(o.to)}: ${esc(o.subject || '')} ${esc(o.text)}</pre><hr>`).join('') || 'None.'}`;
   }
   document.getElementById('k').addEventListener('submit', e => { e.preventDefault(); load(); });
