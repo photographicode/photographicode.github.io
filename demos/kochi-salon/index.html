@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Salon, Panampilly Nagar, Kochi (demo website)</title>
+<meta name="description" content="Demo website for a hair and beauty salon in Panampilly Nagar, Kochi: services, prices, opening hours, map, call, WhatsApp and booking request.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#2a1a2e; --muted:#5e4d61; --line:#eadde3; --acc:#8c2f5f; --acc2:#fbeff4; --warm:#fdf8f3; --wa:#12733d; }
+  * { box-sizing:border-box } html { scroll-behavior:smooth }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; padding-bottom:76px }
+  a { color:var(--acc) } .wrap { max-width:1080px; margin:0 auto; padding:0 20px }
+  .demo { background:#fff4d6; color:#5c4100; text-align:center; font-size:14px; padding:8px 12px }
+  header { border-bottom:1px solid var(--line); background:#fff }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px }
+  .brand { font-weight:800; letter-spacing:-.01em; text-decoration:none; color:var(--ink); padding:10px 0 } .brand span { color:var(--acc) }
+  nav { display:flex; gap:4px } nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; text-decoration:none; color:var(--muted); font-size:15px } nav a:hover { color:var(--ink) }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; background:var(--acc); color:#fff; text-decoration:none; font-weight:650; padding:10px 20px; border-radius:12px; border:0; font:inherit; cursor:pointer }
+  .btn.ghost { background:#fff; color:var(--acc); border:1.5px solid var(--acc) }
+  .hero { background:var(--warm); padding:56px 0 }
+  .hero .wrap { display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:center }
+  h1 { font-size:clamp(32px, 5vw, 50px); line-height:1.1; letter-spacing:-.02em; margin:0 0 14px }
+  .hero p { color:var(--muted); font-size:19px; max-width:34em; margin:0 0 24px } .cta { display:flex; gap:12px; flex-wrap:wrap }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px }
+  .facts { display:grid; gap:12px; margin:0 } .facts dt { font-weight:700 } .facts dd { margin:0 0 6px; color:var(--muted) }
+  section { padding:56px 0 } h2 { font-size:30px; letter-spacing:-.01em; margin:0 0 8px } .sub { color:var(--muted); margin:0 0 24px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px }
+  .band { background:var(--acc2) }
+  table { width:100%; border-collapse:collapse } caption { text-align:left; font-weight:700; padding-bottom:6px }
+  th, td { padding:10px 0; border-bottom:1px solid var(--line); text-align:left; font-weight:400 } td { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:12px }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start }
+  .review { border-style:dashed; color:var(--muted) } .review p { margin:0 }
+  form { display:grid; gap:14px } label { font-weight:600; font-size:15px; display:grid; gap:6px }
+  input, select, textarea { font:inherit; min-height:48px; padding:10px 12px; border:1px solid #9a8a9e; border-radius:10px; width:100%; background:#fff; color:var(--ink) }
+  :focus-visible { outline:3px solid #c0397f; outline-offset:2px } .hp { position:absolute; left:-9999px }
+  .note { font-size:14px; color:var(--muted); margin:0 } #done { display:none; background:#fff; border:1px solid var(--line); padding:18px; border-radius:12px }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 14px } .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 16px; min-width:110px }
+  .stat b { display:block; font-size:26px; font-variant-numeric:tabular-nums }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px }
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:5; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid var(--line) }
+  .bar a { display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; border-radius:12px; color:#fff; text-decoration:none; font-weight:700 }
+  .bar .call { background:var(--acc) } .bar .wa { background:var(--wa) }
+  @media (min-width:821px) { body { padding-bottom:0 } .bar { left:auto; right:18px; bottom:18px; width:auto; grid-template-columns:auto auto; border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 24px rgba(0,0,0,.14) } .bar a { padding:0 18px } }
+  @media (max-width:820px) { .hero .wrap, .two { grid-template-columns:1fr } nav { display:none } .hero { padding:36px 0 } section { padding:44px 0 } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo website by Photographicode. "Demo Salon" is fictional. Phone number, prices and hours are placeholders. Do not enter real personal data.</div>
+<header><div class="wrap">
+  <a class="brand" href="#top">Demo <span>Salon</span></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#hours">Hours</a><a href="#visit">Find us</a><a href="#book">Book</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Hair, skin and bridal care in Panampilly Nagar, Kochi.</h1>
+      <p>Haircuts, colour, facials, threading and bridal make-up. See the prices first, then call, WhatsApp us or send a booking request.</p>
+      <div class="cta"><a class="btn" href="#book" >Request a booking</a><a class="btn ghost" href="#services">See prices</a></div>
+    </div>
+    <dl class="card facts" aria-label="Salon facts">
+      <div><dt>Open Tue to Sun</dt><dd>10 am to 8 pm (demo hours). Closed Monday.</dd></div>
+      <div><dt>Panampilly Nagar, Kochi</dt><dd>Demo address. The real site shows the salon's own address.</dd></div>
+      <div><dt>Call or WhatsApp</dt><dd>Use the buttons at the bottom of the screen.</dd></div>
+    </dl>
+  </div></div>
+
+  <section id="services"><div class="wrap">
+    <h2>Services and prices</h2><p class="sub">Demo prices: the salon replaces them with its own. Final price can depend on hair length.</p>
+    <div class="grid">
+      <div class="card"><table><caption>Hair</caption>
+        <tr><th scope="row">Haircut (women)</th><td>from ₹400</td></tr>
+        <tr><th scope="row">Haircut (men)</th><td>from ₹200</td></tr>
+        <tr><th scope="row">Hair colour (root touch-up)</th><td>from ₹900</td></tr>
+        <tr><th scope="row">Hair spa</th><td>from ₹1,000</td></tr>
+      </table></div>
+      <div class="card"><table><caption>Skin and face</caption>
+        <tr><th scope="row">Threading (eyebrows)</th><td>from ₹50</td></tr>
+        <tr><th scope="row">Clean-up</th><td>from ₹600</td></tr>
+        <tr><th scope="row">Facial</th><td>from ₹1,200</td></tr>
+        <tr><th scope="row">Waxing (full arms)</th><td>from ₹350</td></tr>
+      </table></div>
+      <div class="card"><table><caption>Hands, feet and bridal</caption>
+        <tr><th scope="row">Manicure</th><td>from ₹500</td></tr>
+        <tr><th scope="row">Pedicure</th><td>from ₹600</td></tr>
+        <tr><th scope="row">Mehendi (both hands)</th><td>from ₹800</td></tr>
+        <tr><th scope="row">Bridal make-up</th><td>on request</td></tr>
+      </table></div>
+    </div>
+  </div></section>
+
+  <section id="hours" class="band"><div class="wrap two">
+    <div><h2>Opening hours</h2><p class="sub">Demo hours. Walk-ins welcome; bookings get priority.</p></div>
+    <div class="card"><table><caption>This week</caption>
+      <tr><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr><th scope="row">Tuesday to Saturday</th><td>10:00 am – 8:00 pm</td></tr>
+      <tr><th scope="row">Sunday</th><td>10:00 am – 6:00 pm</td></tr>
+    </table></div>
+  </div></section>
+
+  <section id="reviews"><div class="wrap">
+    <h2>Reviews</h2><p class="sub">This demo has no reviews. The real site shows the salon's own Google reviews.</p>
+    <div class="grid">
+      <div class="card review"><p>Your reviews here</p></div>
+      <div class="card review"><p>Your reviews here</p></div>
+      <div class="card review"><p>Your reviews here</p></div>
+    </div>
+  </div></section>
+
+  <section id="visit" class="band"><div class="wrap two">
+    <div><h2>Find us</h2><p class="sub">Demo address in Panampilly Nagar, Kochi, Kerala.</p>
+      <p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Panampilly+Nagar%2C+Kochi%2C+Kerala" target="_blank" rel="noopener" data-track="map">Open in Google Maps</a></p>
+      <p class="note">The real site links to the salon's own Google Maps listing.</p></div>
+    <div class="card"><b>Parking and access</b><p class="note">Add the salon's own parking and landmark notes here.</p></div>
+  </div></section>
+
+  <section id="book"><div class="wrap two">
+    <div><h2>Request a booking</h2><p class="sub">Send your preferred service and time. The salon confirms by phone.</p>
+      <p class="note">Demo: the request goes to the <a href="inbox.html">demo lead inbox</a> in this browser only. Nothing is sent to anyone.</p></div>
+    <div class="card">
+      <form id="f" novalidate>
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98xxxxxxxx"></label>
+        <label>Email (optional) <input name="email" type="email" autocomplete="email"></label>
+        <label>Service
+          <select name="service"><option value="">Choose…</option><option>Haircut</option><option>Hair colour</option><option>Hair spa</option><option>Facial</option><option>Threading</option><option>Manicure or pedicure</option><option>Mehendi</option><option>Bridal make-up</option></select></label>
+        <label>Preferred day and time <textarea name="message" rows="3" placeholder="For example: Saturday after 4 pm"></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn">Send booking request</button>
+        <p id="err" class="note" role="alert"></p>
+      </form>
+      <div id="done" role="status"><b>Thank you.</b> Your request is saved. The salon will call you to confirm.</div>
+    </div>
+  </div></section>
+
+  <section id="analytics" class="band" aria-labelledby="an-h"><div class="wrap">
+    <h2 id="an-h">Demo analytics</h2>
+    <p class="sub">Demo only: counts taps in this browser (no tracking, nothing leaves the phone). A real setup uses a proper analytics tool.</p>
+    <div class="stats" id="stats"></div>
+    <button class="btn ghost" id="reset" type="button">Reset demo counts</button>
+  </div></section>
+</main>
+<footer><div class="wrap">Demo website by Photographicode · Booking form → junk filter → lead inbox. Automatic lead alerts are not part of this demo.</div></footer>
+
+<div class="bar" aria-label="Contact the salon">
+  <a class="call" href="tel:+910000000000" data-track="call" aria-label="Call the salon (demo number)">Call</a>
+  <a class="wa" href="https://wa.me/910000000000?text=Hi%20Demo%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" data-track="whatsapp" aria-label="WhatsApp the salon (demo number)">WhatsApp</a>
+</div>
+
+<script type="module" src="shim.js"></script>
+<script>
+  // Demo analytics: counts taps on call, WhatsApp and the booking form in localStorage (this browser only).
+  const KEY = 'salondemo:taps', NAMES = { call: 'Call taps', whatsapp: 'WhatsApp taps', form: 'Booking requests sent' };
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const bump = k => { const c = read(); c[k] = (c[k] || 0) + 1; localStorage.setItem(KEY, JSON.stringify(c)); show(); };
+  function show() {
+    const c = read();
+    document.getElementById('stats').innerHTML = Object.entries(NAMES)
+      .map(([k, label]) => `<div class="stat"><b>${Number(c[k]) || 0}</b>${label}</div>`).join('');
+  }
+  document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && NAMES[a.dataset.track]) bump(a.dataset.track); });
+  document.getElementById('reset').addEventListener('click', () => { localStorage.removeItem(KEY); show(); });
+  show();
+
+  // Booking form: same logic as demos/static/site.html, posting to the demo lead inbox.
+  const t = Date.now(), f = document.getElementById('f');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)); d.t = t;
+    if (!d.name.trim() || (!d.phone.trim() && !d.email.trim())) { document.getElementById('err').textContent = 'Please add your name and a phone number or email.'; return; }
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) { bump('form'); f.style.display = 'none'; document.getElementById('done').style.display = 'block'; }
+    else document.getElementById('err').textContent = (await r.json()).error || 'Something went wrong, please call us.';
+  });
+</script>
+</body>
+</html>
