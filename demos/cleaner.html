@@ -29,6 +29,8 @@
     <label class="file">Open CSV file <input type="file" id="file" accept=".csv,text/csv" hidden></label>
     <button class="go" id="run">Clean it</button>
     <button class="alt" id="dl" disabled>Download clean.csv</button>
+    <button class="alt" id="dlRej" disabled>Download rejects.csv</button>
+    <button class="alt" id="dlSum" disabled>Download summary.txt</button>
   </div>
   <div id="out" aria-live="polite"></div>
 </main>
@@ -42,12 +44,17 @@
     try {
       const r = last = cleanRows(parseCsv($('csv').value)), s = r.stats;
       const table = (h, rows, flagCol) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((c, i) => `<td>${i === flagCol ? String(c).split(' ').filter(Boolean).map(f => `<span class="flag">${esc(f)}</span>`).join('') : esc(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${h.length}">None</td></tr>`}</tbody></table></div>`;
-      $('out').innerHTML = `<div class="stats">${[['input rows', s.input], ['kept', s.kept], ['duplicates merged', s.merged], ['rejected', s.rejected], ['phones fixed', s.fixedPhones], ['possible duplicates', s.possibleDuplicates]].map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div>
+      r.statList = [['input rows', s.input], ['kept', s.kept], ['duplicates merged', s.merged], ['rejected', s.rejected], ['phones fixed', s.fixedPhones], ['possible duplicates', s.possibleDuplicates]];
+      $('out').innerHTML = `<div class="stats">${r.statList.map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div>
         <h2>Clean list</h2>${table(r.header, r.rows, 6)}<h2>Rejected, with reasons</h2>${table(r.rejectHeader, r.rejects, -1)}`;
-      $('dl').disabled = false;
+      $('dl').disabled = $('dlRej').disabled = $('dlSum').disabled = false;
     } catch (e) { $('out').textContent = e.message; }
   };
-  $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCsv(last.header, last.rows)], { type: 'text/csv' })); a.download = 'clean.csv'; a.click(); };
+  // Every CSV goes through toCsv, which neutralises formula injection (=, +, -, @).
+  const save = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  $('dl').onclick = () => save('clean.csv', toCsv(last.header, last.rows), 'text/csv');
+  $('dlRej').onclick = () => save('rejects.csv', toCsv(last.rejectHeader, last.rejects), 'text/csv');
+  $('dlSum').onclick = () => save('summary.txt', ['Lead-list cleaner summary', ...last.statList.map(([k, v]) => `${k}: ${v}`)].join('\r\n') + '\r\n', 'text/plain');
 </script>
 </body>
 </html>
