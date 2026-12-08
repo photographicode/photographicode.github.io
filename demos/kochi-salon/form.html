@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a booking · Demo Salon, Panampilly Nagar (demo)</title>
+<style>
+  :root { --ink:#2a1a2e; --muted:#5e4d61; --line:#9a8a9e; --acc:#8c2f5f; --bg:#fdf8f3; }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg) }
+  .demo { background:#fff4d6; color:#5c4100; text-align:center; font-size:14px; padding:8px }
+  main { max-width:520px; margin:32px auto; padding:0 20px }
+  h1 { font-size:28px; margin:0 0 4px } p.lead { color:var(--muted); margin:0 0 24px }
+  form { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; display:grid; gap:14px }
+  label { font-weight:600; font-size:14px; display:grid; gap:6px }
+  input, select, textarea { font:inherit; min-height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; width:100% }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline:3px solid #c0397f; outline-offset:1px }
+  button { font:inherit; font-weight:600; background:var(--acc); color:#fff; border:0; border-radius:8px; padding:12px; min-height:48px; cursor:pointer } a { color:var(--acc) }
+  .hp { position:absolute; left:-9999px } .note { font-size:13px; color:var(--muted) }
+  #done { display:none; background:#fbeff4; border:1px solid #eadde3; padding:16px; border-radius:12px }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo site by Photographicode. "Demo Salon" is fictional: do not enter real personal data.</div>
+<main>
+  <h1>Request a salon booking</h1>
+  <p class="lead">Send your service and preferred time. The salon calls you to confirm. <a href="index.html">Back to the site</a></p>
+  <form id="f" novalidate>
+    <label>Your name <input name="name" autocomplete="name" required></label>
+    <label>Phone <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98xxxxxxxx"></label>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Service
+      <select name="service"><option value="">Choose…</option><option>Haircut</option><option>Hair colour</option><option>Hair spa</option><option>Facial</option><option>Threading</option><option>Manicure or pedicure</option><option>Mehendi</option><option>Bridal make-up</option></select>
+    </label>
+    <label>Preferred day and time <textarea name="message" rows="3"></textarea></label>
+    <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">Give a phone number or an email so we can reach you.</p>
+    <button>Send booking request</button>
+    <p id="err" class="note" role="alert"></p>
+  </form>
+  <div id="done" role="status">Thank you. Your request is saved in the <a href="inbox.html">demo inbox</a>. The salon will call you to confirm.</div>
+</main>
+<script type="module" src="shim.js"></script>
+<script>
+  const t = Date.now(), f = document.getElementById('f');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)); d.t = t;
+    if (!d.name.trim() || (!d.phone.trim() && !d.email.trim())) { document.getElementById('err').textContent = 'Please add your name and a phone number or email.'; return; }
+    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; }
+    else document.getElementById('err').textContent = (await r.json()).error || 'Something went wrong, please call us.';
+  });
+</script>
+</body>
+</html>
