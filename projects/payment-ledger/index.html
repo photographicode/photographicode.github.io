@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://photographicode.github.io/projects/payment-ledger/">
 <meta property="og:title" content="Payment ledger · Practice project · Joel Agith">
 <meta property="og:description" content="Posts approved statements as double-entry bookkeeping. The same statement sent twice posts once, and the database itself refuses an entry that does not balance.">
-<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta property="og:image" content="https://photographicode.github.io/img/projects/payment-ledger-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta name="theme-color" content="#e9e8e4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +72,8 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:t
 .grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
 .grid p{color:#33343a;font-size:16px;max-width:520px}
 .grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.grid .th{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:18px}
+.fig{margin:3vh 0 0}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}.fig figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 .flow li{margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
@@ -91,6 +95,7 @@ footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:va
 <p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
 </div>
 <div class="facts"><div><b>28</b><span>tests, all passing</span></div><div><b>2</b><span>databases tested: PGlite and a real PostgreSQL 18.7 server</span></div><div><b>145</b><span>statements posted in the demo</span></div><div><b>55</b><span>flagged statements refused when sent again</span></div></div>
+<figure class="fig"><img src="/img/projects/payment-ledger.webp" width="2000" height="1125" alt="Terminal output of the payment ledger demo: 145 statements posted, a trial balance where debits and credits both total $140,299.80, and 55 mistaken approvals refused." decoding="async"><figcaption>Made from this project's own output, on made-up data.</figcaption></figure>
 <section class="blk"><h2>What it is</h2><div class="body"><p>The checker decides which statements are safe to trust. This project is the step after it: booking the approved ones.</p><p>Each statement becomes one entry. The bank is debited for what the insurer paid, the patient&#x27;s account for what the patient owes, and write-offs for what the office agrees not to collect. Insurance receivable is credited for the billed amount. Money is kept in whole cents.</p></div></section>
 <section class="blk"><h2>How it works</h2><div class="body"><ol><li>An approved statement arrives with an id and a posting date.</li><li>The ledger runs the checker&#x27;s arithmetic again. A statement a person approved by mistake is refused here.</li><li>The entry and its lines are written in one database transaction. If anything fails half-way, nothing is saved.</li><li>The database enforces its own rules: an entry must balance and have at least two lines, and posted rows cannot be edited or deleted. A mistake is corrected with a reversing entry, and the original stays.</li><li>Sending the same statement twice changes nothing. The same id with different content is refused as a conflict.</li><li>A reconciliation query compares the ledger with what was approved: what is missing, what has a different amount, and what was posted without approval.</li></ol></div></section>
 <section class="blk"><h2>What I found</h2><div class="body"><p>In the demo, 200 statements go through the checker. 145 pass and 55 wait for a person. The ledger posts the 145. Then someone approves the 55 flagged statements by mistake and everything is sent again. The ledger refuses all 55 and reports the 145 as duplicates.</p><p>Reconciliation then shows 55 approved but not in the ledger, none with a different amount, and none in the ledger without approval.</p><p>The answer key stands in for the model in the demo, so the output is the same every time.</p></div></section>

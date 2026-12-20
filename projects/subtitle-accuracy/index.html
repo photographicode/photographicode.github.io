@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://photographicode.github.io/projects/subtitle-accuracy/">
 <meta property="og:title" content="Subtitle accuracy · Practice project · Joel Agith">
 <meta property="og:description" content="How many words does a speech-to-text tool get wrong? Twelve sentences are read aloud by two computer voices at two speeds, transcribed, and compared with the words that were spoken.">
-<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta property="og:image" content="https://photographicode.github.io/img/projects/subtitle-accuracy-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta name="theme-color" content="#e9e8e4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +72,8 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:t
 .grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
 .grid p{color:#33343a;font-size:16px;max-width:520px}
 .grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.grid .th{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:18px}
+.fig{margin:3vh 0 0}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}.fig figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 .flow li{margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
@@ -91,6 +95,7 @@ footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:va
 <p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
 </div>
 <div class="facts"><div><b>2.6%</b><span>word error rate over 684 words</span></div><div><b>48</b><span>clips: 12 sentences, 2 voices, 2 speeds</span></div><div><b>35 of 48</b><span>clips with no mistake</span></div><div><b>1</b><span>model, one run</span></div></div>
+<figure class="fig"><img src="/img/projects/subtitle-accuracy.webp" width="2000" height="1125" alt="A word error rate of 2.6% over 684 words, with bars for two synthetic voices at two speeds, and a spoken and a heard sentence with the differing words marked." decoding="async"><figcaption>Made from this project's own output, on made-up data.</figcaption></figure>
 <section class="blk"><h2>What it is</h2><div class="body"><p>Subtitle tools are judged by feel until someone counts. Word error rate counts the word changes needed to turn what the tool heard into what was said, divided by the number of words said.</p></div></section>
 <section class="blk"><h2>How it works</h2><div class="body"><ol><li><code>sentences.txt</code> holds 12 plain sentences about video editing and live streaming. They are the reference: the exact words that are spoken.</li><li><code>make_clips.ps1</code> has the two English voices that come with Windows read each sentence at a normal and a faster speed. That makes 48 short clips.</li><li><code>run.py</code> transcribes every clip with <code>faster-whisper</code> (the <code>base</code> model, on the CPU). <code>wer.py</code> counts the word changes and has its own self-test.</li><li><code>RESULTS.md</code> shows the totals and the five worst clips with both texts side by side, so each one can be judged by eye.</li></ol></div></section>
 <section class="blk"><h2>What I found</h2><div class="body"><p>The word error rate was 2.6% over 684 words, and 35 of the 48 clips had no mistake. By voice and speed: Zira 1.2% normal and 2.3% fast, Hazel 3.5% at both speeds.</p><p>Look at the worst clips before trusting the number. Most of the mistakes are not mis-hearings. The tool writes normalize where my reference says normalise, and once writes across for a cross. The score counts those as errors, and a person reading the subtitles would barely notice.</p></div></section>

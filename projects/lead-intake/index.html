@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://photographicode.github.io/projects/lead-intake/">
 <meta property="og:title" content="Lead intake in n8n · Practice project · Joel Agith">
 <meta property="og:description" content="A web form posts an enquiry. The workflow checks it, rates it hot, warm or cold with a model on my own computer, drafts a reply and writes a morning report. Nothing is ever sent.">
-<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta property="og:image" content="https://photographicode.github.io/img/projects/lead-intake-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta name="theme-color" content="#e9e8e4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +72,8 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:t
 .grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
 .grid p{color:#33343a;font-size:16px;max-width:520px}
 .grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.grid .th{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:18px}
+.fig{margin:3vh 0 0}.fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}.fig figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 .flow li{margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
@@ -91,6 +95,7 @@ footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:va
 <p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
 </div>
 <div class="facts"><div><b>8</b><span>made-up leads in the live run</span></div><div><b>3</b><span>broken leads refused with a 400</span></div><div><b>4 of 5</b><span>scores matched what I expected</span></div><div><b>6</b><span>unit tests, all passing</span></div></div>
+<figure class="fig"><img src="/img/projects/lead-intake.webp" width="2000" height="1125" alt="Diagram of the nine node n8n workflow: webhook, validate, branch, local model and answer check with a draft reply, plus a reply 400 branch, a reply 200 step and a separate daily report lane." decoding="async"><figcaption>Made from this project's own output, on made-up data.</figcaption></figure>
 <section class="blk"><h2>What it is</h2><div class="body"><p>A small business gets enquiries from a web form. Someone has to read each one, decide if it deserves a call, and write back. This workflow does the sorting and the first draft.</p></div></section>
 <section class="blk"><h2>How it works</h2><div class="body"><ol><li>A form posts a lead to a webhook.</li><li>A check step rejects bad input (no name, a broken email, an empty message) with a 400 and a list of what is wrong.</li><li>A model running on my own computer reads the message and answers hot, warm or cold, with a reason and a next step.</li><li>A second check step looks at that answer. If the model was down, or said something that is not hot, warm or cold, the lead is marked <code>needs_human</code> instead of being guessed at.</li><li>The lead is saved to <code>leads.jsonl</code> with a draft reply. The draft says a person reviews it. Nothing is sent.</li><li>Every morning at 8, a report (<code>daily-report.md</code>) lists the last 24 hours: counts, plus the hot leads and the ones that need a person.</li></ol></div></section>
 <section class="blk"><h2>What I found</h2><div class="body"><p>One live run with 8 leads and the local model: all 8 were handled correctly. The 3 broken leads came back as 400. The 5 good ones came back as 200 and were saved.</p><p>The model&#x27;s score matched what I expected on 4 of the 5. It called an obvious spam message warm. That is why a person reads the hot list and why <code>needs_human</code> exists.</p><p>With 5 leads and a small model, the 4 of 5 is a sanity check and not a measurement. The larger model comparison is in the bake-off.</p></div></section>
