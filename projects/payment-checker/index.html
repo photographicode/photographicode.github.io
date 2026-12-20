@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment checker · Practice project · Joel Agith</title>
+<meta name="description" content="A model running on my own computer reads a made-up dental payment statement. Plain code then checks the arithmetic, and anything doubtful goes to a person.">
+<meta name="author" content="Joel Agith">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://photographicode.github.io/projects/payment-checker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joel Agith">
+<meta property="og:url" content="https://photographicode.github.io/projects/payment-checker/">
+<meta property="og:title" content="Payment checker · Practice project · Joel Agith">
+<meta property="og:description" content="A model running on my own computer reads a made-up dental payment statement. Plain code then checks the arithmetic, and anything doubtful goes to a person.">
+<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta name="theme-color" content="#e9e8e4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9e8e4;--paper2:#f3f2ee;--ink:#1c1d1e;--mut:#6d6c66;--line:#1c1d1e22;--seal:#974a3d;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Urbanist,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.13;background:url(/img/grain.png)}
+.dsp{font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:100}.skip:focus{left:8px}
+.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 4vw;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.bar a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.bar a:hover,.bar a:focus-visible{border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 4vw 80px}
+.hero{padding:9vh 0 5vh}
+.hero h1{font-size:clamp(44px,7vw,104px);margin:18px 0 22px}
+.hero .lead{font-size:clamp(18px,2vw,24px);max-width:820px;color:#33343a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.chips span{border:1px solid var(--line);padding:7px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:15px 22px;text-decoration:none;transition:background .3s}
+.btn:hover,.btn:focus-visible{background:var(--seal)}
+.btn.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.light:hover,.btn.light:focus-visible{background:var(--paper2)}
+.note{border-left:3px solid var(--seal);background:var(--paper2);padding:14px 18px;font-size:15px;color:#33343a;margin-top:34px;max-width:820px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:4vh 0 2vh}
+.facts div{padding:26px 22px 26px 0}.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1}
+.facts span{display:block;margin-top:10px;font-size:14px;color:var(--mut);line-height:1.4}
+section.blk{display:grid;grid-template-columns:230px 1fr;gap:3vw;border-top:1px solid var(--ink);padding:34px 0 40px}
+section.blk>h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);padding-top:6px}
+.body{min-width:0}
+.body p{max-width:780px;margin-bottom:14px}
+.body ol,.body ul{max-width:780px;padding-left:1.3em}.body li{margin-bottom:10px;padding-left:4px}
+.body ol li::marker{font-family:'Bricolage Grotesque',sans-serif;color:var(--seal);font-weight:600}
+.body ul li::marker{color:var(--seal)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#1c1d1e12;padding:1px 5px}
+pre{background:var(--ink);color:var(--paper);padding:20px 22px;overflow-x:auto;font-size:14px;line-height:1.55;max-width:780px;margin-bottom:12px}
+pre code{background:none;padding:0;font-size:inherit}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.cols h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-bottom:12px}
+.tw{overflow-x:auto;margin:6px 0 18px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+caption{text-align:left;font-size:13px;color:var(--mut);padding-bottom:10px;caption-side:top}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mut);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:14px;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding-top:26px;margin-top:10px}
+.pn a{text-decoration:none;max-width:46%}.pn a span{display:block}.pn .t{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.pn a:hover .t,.pn a:focus-visible .t{text-decoration:underline;text-underline-offset:5px}.pn .r{text-align:right;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3vw;margin-top:2vh}
+.grid a{display:block;text-decoration:none;border-top:1px solid var(--ink);padding:22px 0 34px}
+.grid .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.grid h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 10px;display:flex;justify-content:space-between;gap:12px}
+.grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
+.grid p{color:#33343a;font-size:16px;max-width:520px}
+.grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.flow li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
+@media(max-width:520px){body{font-size:16px}.facts div{padding:20px 14px 20px 0}.facts div+div{padding-left:14px}.pn{flex-direction:column}.pn a,.pn .r{max-width:100%;text-align:left;margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar"><a href="/#work">Back to work</a><a href="/projects/">All practice projects</a></div>
+<main id="main">
+<div class="hero">
+<p class="kick">Practice project 01 of 08 &middot; Reading documents, checking the numbers</p>
+<h1 class="dsp">Payment checker</h1>
+<p class="lead">A model running on my own computer reads a made-up dental payment statement. Plain code then checks the arithmetic, and anything doubtful goes to a person.</p>
+<div class="chips"><span>TypeScript</span><span>Node 24</span><span>SQLite</span><span>Local model (Ollama)</span></div>
+<div class="actions"><a class="btn" href="https://github.com/photographicode/office-automation-projects/tree/main/checker-app" target="_blank" rel="noopener">Source on GitHub</a><a class="btn light" href="/projects/">All practice projects</a></div>
+<p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
+</div>
+<div class="facts"><div><b>200</b><span>made-up statements</span></div><div><b>55</b><span>planted mistakes, all flagged by the check</span></div><div><b>145</b><span>clean statements, all passed</span></div><div><b>13</b><span>tests, all passing</span></div></div>
+<section class="blk"><h2>What it is</h2><div class="body"><p>A dental office gets a payment statement from an insurer, called an Explanation of Benefits. Before the payment is posted, someone checks that the lines add up and that the bank deposit matches. This project practises that job on made-up statements.</p><p>The model only copies what is printed on the page. It is told to copy and never to fix. All the judging is done by plain code, so every decision can be explained line by line.</p></div></section>
+<section class="blk"><h2>How it works</h2><div class="body"><ol><li>A local model (<code>qwen3:8b</code> through Ollama by default) pulls out each line: procedure code, billed, allowed, write-off, insurer paid and patient owes, plus the printed totals and the bank deposit.</li><li>Plain code checks the money with no model involved. Billed equals allowed plus write-off. Allowed equals paid plus patient. No line appears twice. The totals equal the sum of the lines. The deposit equals the total paid.</li><li>A statement that fails, and any statement the model could not read, goes to a review queue. Nothing doubtful is approved automatically. A person approves or rejects on a small local web page.</li><li>Each queued item gets a priority and a suggested next step, again from plain rules. A deposit that differs from what the insurer says it paid, or a duplicated line, comes first.</li><li>Denied lines are read from the printed remarks, for example <code>CARC 119 annual maximum reached</code>. A statement that adds up but contains a denial still shows up as follow-up work. A remark the rules do not know goes to a person.</li></ol></div></section>
+<section class="blk"><h2>What I found</h2><div class="body"><p>Given the correct numbers, the arithmetic check flags exactly the 55 statements (of 200) that carry a planted mistake and passes the other 145. How often a model reads the numbers correctly is a separate question, measured in the model bake-off.</p><p>Denial remarks read from the text match the answer key on all 200 statements.</p></div></section>
+<section class="blk"><h2>Scope</h2><div class="body"><div class="cols"><div><h3>Covered</h3><ul><li>Made-up statements in text form, in three layouts.</li><li>A review queue with a decision log, running locally.</li></ul></div><div><h3>Not covered, and limits</h3><ul><li>Real insurer formats, scanned images and real data.</li><li>A model that quietly fixes a number while copying it. The fixed numbers add up, so the check passes. The bake-off counts these as missed detections, and a person has to catch them.</li><li>Storage is SQLite. The next project, the ledger, uses PostgreSQL.</li></ul></div></div></div></section>
+<section class="blk"><h2>How it is tested</h2><div class="body"><ul><li>13 tests, all passing, and none of them needs a model.</li><li>A failed model read is never approved automatically. A review decision works once, and only on a document that is still waiting.</li><li>A statement with no readable claim lines is flagged. An amount the model reports that is not printed anywhere in the document is flagged.</li><li>The review page refuses requests that come from another origin, and all page text is escaped.</li><li>I broke four of these rules on purpose, one at a time. Each break made a test fail.</li></ul></div></section>
+<section class="blk"><h2>Run it</h2><div class="body"><pre><code>npm test                 # 13 tests, no model needed
+npm run demo -- 10       # read 10 statements with the local model, then open http://127.0.0.1:5180
+npm start                # only the review screen</code></pre><p class="small">Needs Node 24 or newer. Nothing else to install.</p></div></section>
+<section class="blk"><h2>Where it fits</h2><div class="body"><p>The first step of the payment pipeline. The ledger takes what this project approves. The bake-off measures which model reads the statements best.</p></div></section>
+<nav class="pn" aria-label="More practice projects"><a class="r" href="/projects/payment-ledger/"><span class="kick">Next</span><span class="t">Payment ledger</span></a></nav>
+</main>
+<footer><span>Joel Agith, Kochi</span><span>Practice work on made-up data. Not client work.</span></footer>
+</body>
+</html>

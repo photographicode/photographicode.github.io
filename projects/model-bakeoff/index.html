@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model bake-off · Practice project · Joel Agith</title>
+<meta name="description" content="The same 200 payment statements and 150 plan summaries go to several language models, local and hosted. Every field is scored against an answer key, and each statement then goes through the checker to see whether a planted mistake would still be caught.">
+<meta name="author" content="Joel Agith">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://photographicode.github.io/projects/model-bakeoff/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joel Agith">
+<meta property="og:url" content="https://photographicode.github.io/projects/model-bakeoff/">
+<meta property="og:title" content="Model bake-off · Practice project · Joel Agith">
+<meta property="og:description" content="The same 200 payment statements and 150 plan summaries go to several language models, local and hosted. Every field is scored against an answer key, and each statement then goes through the checker to see whether a planted mistake would still be caught.">
+<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta name="theme-color" content="#e9e8e4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9e8e4;--paper2:#f3f2ee;--ink:#1c1d1e;--mut:#6d6c66;--line:#1c1d1e22;--seal:#974a3d;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Urbanist,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.13;background:url(/img/grain.png)}
+.dsp{font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:100}.skip:focus{left:8px}
+.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 4vw;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.bar a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.bar a:hover,.bar a:focus-visible{border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 4vw 80px}
+.hero{padding:9vh 0 5vh}
+.hero h1{font-size:clamp(44px,7vw,104px);margin:18px 0 22px}
+.hero .lead{font-size:clamp(18px,2vw,24px);max-width:820px;color:#33343a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.chips span{border:1px solid var(--line);padding:7px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:15px 22px;text-decoration:none;transition:background .3s}
+.btn:hover,.btn:focus-visible{background:var(--seal)}
+.btn.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.light:hover,.btn.light:focus-visible{background:var(--paper2)}
+.note{border-left:3px solid var(--seal);background:var(--paper2);padding:14px 18px;font-size:15px;color:#33343a;margin-top:34px;max-width:820px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:4vh 0 2vh}
+.facts div{padding:26px 22px 26px 0}.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1}
+.facts span{display:block;margin-top:10px;font-size:14px;color:var(--mut);line-height:1.4}
+section.blk{display:grid;grid-template-columns:230px 1fr;gap:3vw;border-top:1px solid var(--ink);padding:34px 0 40px}
+section.blk>h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);padding-top:6px}
+.body{min-width:0}
+.body p{max-width:780px;margin-bottom:14px}
+.body ol,.body ul{max-width:780px;padding-left:1.3em}.body li{margin-bottom:10px;padding-left:4px}
+.body ol li::marker{font-family:'Bricolage Grotesque',sans-serif;color:var(--seal);font-weight:600}
+.body ul li::marker{color:var(--seal)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#1c1d1e12;padding:1px 5px}
+pre{background:var(--ink);color:var(--paper);padding:20px 22px;overflow-x:auto;font-size:14px;line-height:1.55;max-width:780px;margin-bottom:12px}
+pre code{background:none;padding:0;font-size:inherit}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.cols h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-bottom:12px}
+.tw{overflow-x:auto;margin:6px 0 18px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+caption{text-align:left;font-size:13px;color:var(--mut);padding-bottom:10px;caption-side:top}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mut);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:14px;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding-top:26px;margin-top:10px}
+.pn a{text-decoration:none;max-width:46%}.pn a span{display:block}.pn .t{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.pn a:hover .t,.pn a:focus-visible .t{text-decoration:underline;text-underline-offset:5px}.pn .r{text-align:right;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3vw;margin-top:2vh}
+.grid a{display:block;text-decoration:none;border-top:1px solid var(--ink);padding:22px 0 34px}
+.grid .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.grid h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 10px;display:flex;justify-content:space-between;gap:12px}
+.grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
+.grid p{color:#33343a;font-size:16px;max-width:520px}
+.grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.flow li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
+@media(max-width:520px){body{font-size:16px}.facts div{padding:20px 14px 20px 0}.facts div+div{padding-left:14px}.pn{flex-direction:column}.pn a,.pn .r{max-width:100%;text-align:left;margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar"><a href="/#work">Back to work</a><a href="/projects/">All practice projects</a></div>
+<main id="main">
+<div class="hero">
+<p class="kick">Practice project 03 of 08 &middot; Measuring instead of guessing</p>
+<h1 class="dsp">Model bake-off</h1>
+<p class="lead">The same 200 payment statements and 150 plan summaries go to several language models, local and hosted. Every field is scored against an answer key, and each statement then goes through the checker to see whether a planted mistake would still be caught.</p>
+<div class="chips"><span>Python</span><span>Ollama</span><span>Hosted API (free tier)</span><span>Scoring against an answer key</span></div>
+<div class="actions"><a class="btn" href="https://github.com/photographicode/office-automation-projects/tree/main/bakeoff" target="_blank" rel="noopener">Source on GitHub</a><a class="btn light" href="/projects/">All practice projects</a></div>
+<p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
+</div>
+<div class="facts"><div><b>350</b><span>made-up documents</span></div><div><b>5</b><span>models scored</span></div><div><b>99.9%</b><span>fields right, best model on statements</span></div><div><b>1 in 29</b><span>planted mistakes missed by the 30B model</span></div></div>
+<section class="blk"><h2>What it is</h2><div class="body"><p>Before trusting a model with a job, I wanted numbers: how often it copies the right values, how long it takes, and what happens to the check when the model gets one wrong.</p><p>Every model gets the same prompt at temperature 0 and is told to copy numbers and never to fix them. The local models, run through Ollama, are held to one JSON shape by the runtime. The hosted models are given the shape as text in the prompt, which was the only way I found to make them follow it.</p><p>55 of the 200 statements carry one planted mistake: a line that does not add up, a wrong total, a duplicated line, or a bank deposit that differs from the amount paid.</p></div></section>
+<section class="blk"><h2>How it works</h2><div class="body"><ol><li>The data comes from a generator with a fixed seed and an answer key, so every run uses the same documents.</li><li>The runner sends each document to a model and appends one result line per document, so a run can stop and resume.</li><li>Scoring is plain code. A field counts as right only if it matches the key exactly. The result files list each wrong field next to the expected value.</li><li>Each statement then goes through the same arithmetic check the payment checker uses, to see whether a planted mistake would still be caught.</li><li>If a hosted model hits a rate limit or goes down, the runner stops and records nothing. A reply that cannot be read is recorded as unreadable.</li></ol></div></section>
+<section class="blk"><h2>What I found</h2><div class="body"><p>On plan summaries the two hosted models made no mistakes in 90 documents. The 2B model got 88.2% of fields right, and most of its trouble was one field: it answered HMO for all 51 Indemnity plans and for 22 of the 50 PPO plans.</p><p>On statements the larger hosted model was clearly better: 98 of 100 fully right against 69 of 100 for the 30B model. The larger model&#x27;s only two wrong fields were tooth numbers.</p><p>The 30B model&#x27;s mistakes cluster in one layout, the compact one. It dropped the tooth number 47 times (45 of them in compact statements) and mixed up the paid and patient columns 15 times, all in compact statements.</p><p>The costly kind of mistake happened once. In EOB-0029 the printed total paid is $96.95, which is the planted mistake: the lines add up to $116.95, the same as the deposit. The 30B model wrote $116.95 as the total, so the statement looked consistent and the check passed it. This is why the check is plain code and the prompt says copy, do not fix. It happened once in 29 planted statements, and 0 times in the larger model&#x27;s 30.</p><p>The small local models flag too much. The 2B model flagged every one of the 58 statements it returned, so its 18 of 18 means nothing. The 8B model flagged 60 of 100: the 30 planted ones and 30 clean ones. The 35B model flagged only its 10 planted statements.</p><p>Within the Qwen family, field accuracy on statements rose with size: 79.9% (2B), 95.4% (8B) and 98.6% (35B). The three models saw different numbers of statements (60, 100 and 30), so the rows are not the same test.</p><div class="tw" tabindex="0" role="region" aria-label="Results as of 20 December 2026. Times include network time for the hosted models and are not comparable across rows."><table><caption>Results as of 20 December 2026. Times include network time for the hosted models and are not comparable across rows.</caption><thead><tr><th scope="col">Model</th><th scope="col">Task</th><th scope="col">Documents</th><th scope="col">Fields right</th><th scope="col">Fully right</th><th scope="col">Planted mistakes caught</th><th scope="col">Average time</th></tr></thead><tbody><tr><td>Nemotron 3.5 Super VL 120B (free hosted API)</td><td>statements</td><td>100</td><td>99.9%</td><td>98 of 100</td><td>30 of 30, 0 false alarms</td><td>3.6 s</td></tr><tr><td>Nemotron 3.5 Lightning 30B (free hosted API)</td><td>statements</td><td>100 (1 unreadable)</td><td>97.4%</td><td>69 of 100</td><td>28 of 29, 3 false alarms</td><td>4.4 s</td></tr><tr><td>Nemotron 3.5 Super VL 120B</td><td>plan summaries</td><td>40</td><td>100%</td><td>40 of 40</td><td>not applicable</td><td>1.7 s</td></tr><tr><td>Nemotron 3.5 Lightning 30B</td><td>plan summaries</td><td>50</td><td>100%</td><td>50 of 50</td><td>not applicable</td><td>2.5 s</td></tr><tr><td>qwen3.5 2B (this PC, CPU only)</td><td>plan summaries</td><td>150</td><td>88.2%</td><td>65 of 150</td><td>not applicable</td><td>11.8 s</td></tr><tr><td>qwen3.5 2B (this PC, CPU only)</td><td>statements</td><td>60 (2 unreadable)</td><td>79.9%</td><td>0 of 60</td><td>18 of 18, 40 false alarms</td><td>62.2 s</td></tr><tr><td>qwen3 8B (this PC)</td><td>statements</td><td>100</td><td>95.4%</td><td>40 of 100</td><td>30 of 30, 30 false alarms</td><td>83.5 s</td></tr><tr><td>qwen3 8B (this PC)</td><td>plan summaries</td><td>150</td><td>97.4%</td><td>111 of 150</td><td>not applicable</td><td>21.6 s</td></tr><tr><td>qwen3.5 35B-A3B (this PC)</td><td>statements</td><td>30</td><td>98.6%</td><td>24 of 30</td><td>10 of 10, 0 false alarms</td><td>33.9 s</td></tr><tr><td>qwen3.5 35B-A3B (this PC)</td><td>plan summaries</td><td>30</td><td>100%</td><td>30 of 30</td><td>not applicable</td><td>14.2 s</td></tr><tr><td>Nemotron 3 Ultra 550B</td><td>both</td><td>no data</td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div></section>
+<section class="blk"><h2>Scope</h2><div class="body"><div class="cols"><div><h3>Covered</h3><ul><li>Two tasks (statements and plan summaries), five models, one prompt each.</li><li>Field accuracy, whole-document accuracy, speed, and whether the check still catches planted mistakes.</li></ul></div><div><h3>Not covered, and limits</h3><ul><li>The data is made up and clean text. Real statements arrive as scans and PDFs in many layouts.</li><li>About 30 planted statements per model is a small sample. 28 of 29 against 30 of 30 is a difference of one document.</li><li>Caught means the statement was flagged, not that it was flagged for the planted reason.</li><li>One run each with one prompt. A better prompt could change a small model&#x27;s score, and part of the HMO habit may come from my prompt.</li><li>The hosted and local models are not constrained the same way, and the local ones share one graphics card and the CPU with other jobs.</li><li>Nemotron 3 Ultra returned HTTP 400 on the provider&#x27;s side every time it was tried on 19 and 20 December, so it has no row.</li><li>Nothing here says which model to use in a real office. The result I would stand behind is narrower: plain-code checking catches what a model copies wrongly, except when the model also changes the printed total to match.</li></ul></div></div></div></section>
+<section class="blk"><h2>How it is tested</h2><div class="body"><ul><li>3 unit tests on the runner: a rate limit or outage records nothing, an unreadable reply counts as a miss for the model, and a half-written result line is run again instead of crashing the resume.</li><li>Each of those tests failed when I broke the code it covers.</li></ul></div></section>
+<section class="blk"><h2>Run it</h2><div class="body"><pre><code>python data/gen_synthetic.py            # rewrites the made-up data, same output every time
+python bakeoff/run_bakeoff.py --model qwen3:8b --task eob --n 10
+python bakeoff/test_runner.py                # 3 tests</code></pre><p class="small">Needs Python 3 and Ollama for the local models. The hosted models need a free API key.</p></div></section>
+<section class="blk"><h2>Where it fits</h2><div class="body"><p>Measures the model that the payment checker depends on.</p></div></section>
+<nav class="pn" aria-label="More practice projects"><a href="/projects/payment-ledger/"><span class="kick">Previous</span><span class="t">Payment ledger</span></a><a class="r" href="/projects/portal-agent/"><span class="kick">Next</span><span class="t">Insurer portal agent</span></a></nav>
+</main>
+<footer><span>Joel Agith, Kochi</span><span>Practice work on made-up data. Not client work.</span></footer>
+</body>
+</html>

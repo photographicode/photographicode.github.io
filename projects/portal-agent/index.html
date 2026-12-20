@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insurer portal agent · Practice project · Joel Agith</title>
+<meta name="description" content="A program opens a browser, signs in to a fake insurer website, looks up each member and writes down the benefits. What matters is what it does when the site misbehaves.">
+<meta name="author" content="Joel Agith">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://photographicode.github.io/projects/portal-agent/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joel Agith">
+<meta property="og:url" content="https://photographicode.github.io/projects/portal-agent/">
+<meta property="og:title" content="Insurer portal agent · Practice project · Joel Agith">
+<meta property="og:description" content="A program opens a browser, signs in to a fake insurer website, looks up each member and writes down the benefits. What matters is what it does when the site misbehaves.">
+<meta property="og:image" content="https://photographicode.github.io/img/og.jpg">
+<meta name="theme-color" content="#e9e8e4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9e8e4;--paper2:#f3f2ee;--ink:#1c1d1e;--mut:#6d6c66;--line:#1c1d1e22;--seal:#974a3d;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Urbanist,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.13;background:url(/img/grain.png)}
+.dsp{font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:100}.skip:focus{left:8px}
+.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 4vw;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.bar a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.bar a:hover,.bar a:focus-visible{border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 4vw 80px}
+.hero{padding:9vh 0 5vh}
+.hero h1{font-size:clamp(44px,7vw,104px);margin:18px 0 22px}
+.hero .lead{font-size:clamp(18px,2vw,24px);max-width:820px;color:#33343a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.chips span{border:1px solid var(--line);padding:7px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:15px 22px;text-decoration:none;transition:background .3s}
+.btn:hover,.btn:focus-visible{background:var(--seal)}
+.btn.light{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.light:hover,.btn.light:focus-visible{background:var(--paper2)}
+.note{border-left:3px solid var(--seal);background:var(--paper2);padding:14px 18px;font-size:15px;color:#33343a;margin-top:34px;max-width:820px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:4vh 0 2vh}
+.facts div{padding:26px 22px 26px 0}.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:'Bricolage Grotesque',Urbanist,sans-serif;font-weight:500;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1}
+.facts span{display:block;margin-top:10px;font-size:14px;color:var(--mut);line-height:1.4}
+section.blk{display:grid;grid-template-columns:230px 1fr;gap:3vw;border-top:1px solid var(--ink);padding:34px 0 40px}
+section.blk>h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);padding-top:6px}
+.body{min-width:0}
+.body p{max-width:780px;margin-bottom:14px}
+.body ol,.body ul{max-width:780px;padding-left:1.3em}.body li{margin-bottom:10px;padding-left:4px}
+.body ol li::marker{font-family:'Bricolage Grotesque',sans-serif;color:var(--seal);font-weight:600}
+.body ul li::marker{color:var(--seal)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#1c1d1e12;padding:1px 5px}
+pre{background:var(--ink);color:var(--paper);padding:20px 22px;overflow-x:auto;font-size:14px;line-height:1.55;max-width:780px;margin-bottom:12px}
+pre code{background:none;padding:0;font-size:inherit}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.cols h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-bottom:12px}
+.tw{overflow-x:auto;margin:6px 0 18px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+caption{text-align:left;font-size:13px;color:var(--mut);padding-bottom:10px;caption-side:top}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mut);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:14px;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding-top:26px;margin-top:10px}
+.pn a{text-decoration:none;max-width:46%}.pn a span{display:block}.pn .t{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.pn a:hover .t,.pn a:focus-visible .t{text-decoration:underline;text-underline-offset:5px}.pn .r{text-align:right;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3vw;margin-top:2vh}
+.grid a{display:block;text-decoration:none;border-top:1px solid var(--ink);padding:22px 0 34px}
+.grid .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.grid h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 10px;display:flex;justify-content:space-between;gap:12px}
+.grid h3 i{font-style:normal;transition:transform .4s var(--ease)}.grid a:hover h3 i,.grid a:focus-visible h3 i{transform:translate(4px,-4px)}
+.grid p{color:#33343a;font-size:16px;max-width:520px}
+.grid .stat{margin-top:14px;font-size:13px;color:var(--mut)}
+.flow li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:26px 4vw;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section.blk{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.pn a{max-width:48%}}
+@media(max-width:520px){body{font-size:16px}.facts div{padding:20px 14px 20px 0}.facts div+div{padding-left:14px}.pn{flex-direction:column}.pn a,.pn .r{max-width:100%;text-align:left;margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar"><a href="/#work">Back to work</a><a href="/projects/">All practice projects</a></div>
+<main id="main">
+<div class="hero">
+<p class="kick">Practice project 04 of 08 &middot; Driving a website that misbehaves</p>
+<h1 class="dsp">Insurer portal agent</h1>
+<p class="lead">A program opens a browser, signs in to a fake insurer website, looks up each member and writes down the benefits. What matters is what it does when the site misbehaves.</p>
+<div class="chips"><span>Node 24</span><span>Playwright</span><span>Chrome</span><span>Fake portal I wrote</span></div>
+<div class="actions"><a class="btn" href="https://github.com/photographicode/office-automation-projects/tree/main/insurer-portal-agent" target="_blank" rel="noopener">Source on GitHub</a><a class="btn light" href="/projects/">All practice projects</a></div>
+<p class="note">Practice project. Every document, patient, insurer, portal and lead in it is made up. None of it is client work, and I have not worked in a dental office or for an insurer.</p>
+</div>
+<div class="facts"><div><b>40 of 40</b><span>members read on the normal layout, 0 wrong values</span></div><div><b>6</b><span>503 errors retried</span></div><div><b>3</b><span>expired sessions signed in again</span></div><div><b>10 of 10</b><span>handed to a person when the layout changed</span></div></div>
+<section class="blk"><h2>What it is</h2><div class="body"><p>Front-desk staff spend a lot of time logging in to insurer sites to check what a patient&#x27;s plan covers. This is a small version of that job.</p><p>The portal is a fake I wrote, the members are made up, and the login works only on that fake.</p></div></section>
+<section class="blk"><h2>How it works</h2><div class="body"><ol><li>The fake portal misbehaves on purpose: sessions expire after 25 page views, every 7th lookup fails with a 503 try-again page, and in drift mode the layout changes (new label wording, no field names in the HTML, and one label that no sensible rule would match).</li><li>When the session expires, the agent signs in again and carries on with the same member.</li><li>A failed lookup is retried up to 4 times with a short wait.</li><li>Values are read by field name. If the layout has changed, it falls back to matching labels with a few written rules.</li><li>If a value still cannot be found, or the portal says there is no such member, the member is handed to a person instead of guessed at.</li><li>Every value it did read is compared with the true benefits afterwards, so a wrong guess would show up as a number.</li></ol></div></section>
+<section class="blk"><h2>What I found</h2><div class="body"><p>One run each, on this machine.</p><div class="tw" tabindex="0" role="region" aria-label="Three runs."><table><caption>Three runs.</caption><thead><tr><th scope="col">Run</th><th scope="col">Members</th><th scope="col">Read completely</th><th scope="col">Wrong values</th><th scope="col">Retries (503)</th><th scope="col">Sign-ins again</th><th scope="col">Sent to a person</th><th scope="col">Time</th></tr></thead><tbody><tr><td>Normal layout</td><td>40</td><td>40</td><td>0</td><td>6</td><td>3</td><td>0</td><td>15 s</td></tr><tr><td>Changed layout</td><td>10</td><td>0</td><td>0</td><td>1</td><td>0</td><td>10 (missing: cleanings per year)</td><td>3.8 s</td></tr><tr><td>Portal permanently down (test)</td><td>3</td><td>0</td><td>0</td><td>12</td><td>0</td><td>3</td><td>n/a</td></tr></tbody></table></div></div></section>
+<section class="blk"><h2>Scope</h2><div class="body"><div class="cols"><div><h3>Covered</h3><ul><li>Sign-in, session expiry, retries, field and label reading, and a hand-off to a person.</li><li>A check of every value read against the true benefits.</li></ul></div><div><h3>Not covered, and limits</h3><ul><li>The portal is my own fake. Real insurer sites have CAPTCHAs, one-time codes and terms of use that often forbid automation. I have not touched a real one, and this project does not show that I can.</li><li>Reading is done by plain code, not by a model. A model-based fallback for unknown layouts is not built.</li><li>I wrote the label rules after designing the changed layout, so that test shows the hand-off behaviour more than it shows general toughness.</li></ul></div></div></div></section>
+<section class="blk"><h2>How it is tested</h2><div class="body"><ul><li>3 tests, about 30 seconds, one for each of the three situations above.</li></ul></div></section>
+<section class="blk"><h2>Run it</h2><div class="body"><pre><code>npm install
+npm test                       # 3 tests, about 30 seconds
+node agent.mjs --n=40          # normal layout
+node agent.mjs --drift --n=10  # changed layout</code></pre><p class="small">Needs Node 24 or newer and Google Chrome. The agent drives your installed Chrome and downloads nothing.</p></div></section>
+<section class="blk"><h2>Where it fits</h2><div class="body"><p>A separate practice project. It shares the theme of insurance office work with the payment pipeline.</p></div></section>
+<nav class="pn" aria-label="More practice projects"><a href="/projects/model-bakeoff/"><span class="kick">Previous</span><span class="t">Model bake-off</span></a><a class="r" href="/projects/lead-intake/"><span class="kick">Next</span><span class="t">Lead intake in n8n</span></a></nav>
+</main>
+<footer><span>Joel Agith, Kochi</span><span>Practice work on made-up data. Not client work.</span></footer>
+</body>
+</html>
